@@ -4,6 +4,8 @@ Stav k 27. 11. 2026. Podklady sú tri. Prvý je súbor `StudioStars-kontext.md`.
 
 Web sa zatiaľ nestavia. Tento dokument hovorí, v akom poradí čo urobiť, čo treba získať od majiteľky a aké prompty použiť.
 
+Zadanie k logu a úvodu: logo sa nemení kvôli vyšívaniu a na webe nebude video.
+
 Značky v texte:
 - **[overené]** som videl v podkladoch alebo na stránke,
 - **[návrh]** je moje odporúčanie, rozhodnúť musíš ty alebo majiteľka,
@@ -27,56 +29,33 @@ Z návodov na patriksystems.sk vychádza sedem princípov, na ktorých stojí ce
 
 V kontexte firmy je „moderný web s animáciami“. Pravidlo 17 zo zoznamu, ktorý si mi dal, však hovorí: „Žiadne animácie pri skrolovaní ani dvíhanie kariet.“ Nedá sa dodržať oboje naraz.
 
-**[návrh]** Pohyb na webe zabezpečí skutočné video zo stroja v úvode, nie efekty. Žiadne vysúvanie blokov pri skrolovaní. Najviac jemná zmena farby tlačidla a jedno krátke zobrazenie nadpisu pri načítaní. Je to aj najrýchlejšie riešenie pre mobil.
+**[návrh]** Držať sa pravidla 17. Najviac jemná zmena farby tlačidla a jedno krátke zobrazenie nadpisu pri načítaní. Je to aj najrýchlejšie riešenie pre mobil.
 
 ---
 
 ## 2. Logo a farby
 
-### Prečo súčasné logo nefunguje
+### Čo sa mení
 
-Súhlasím s tebou. Konkrétne dôvody:
+Tvar loga ostáva, mení sa farebná kombinácia. **[návrh, podľa tvojej poznámky, že nesedí farebná kombinácia]**
 
-1. **Prechod na „STARS“** sa nedá vyšiť. Niť má jednu farbu, takže výšivka prechod nevie zachytiť. Pre firmu, ktorá vyšíva, je to podstatná chyba. Rovnako ho nevyreže ani Roland z jednofarebnej fólie.
-2. **Dve farby v jednom slove** pôsobia rovnako ako pravidlo 7 („koniec nadpisu inou farbou“). Na prechod sa vzťahuje aj pravidlo 8 o plných plochách.
-3. **Tenké lúče hviezdy** sa pri 2 až 3 cm na šiltovke stratia. Ako favicon v 32 px z nich ostane škvrna.
-4. **Tmavomodrá s bronzovou** pôsobí ako advokátska kancelária, hotel alebo banka. StudioStars však robí farebné nite, dresy, hrnčeky a banery.
+Tmavomodrá s bronzovým prechodom pôsobí ako advokátska kancelária, hotel alebo banka. StudioStars však robí farebné veci: dresy, nášivky, hrnčeky a banery.
 
-### Aké musí byť nové logo [návrh]
-
-Logo, ktoré si firma vie sama vyšiť a vyrezať. Potom môže byť to isté logo aj v úvodnom videu, ako ho stroj šije. Firma tak nemusí ukazovať logá zákazníkov bez ich súhlasu.
-
-Logo musí prejsť štyrmi skúškami:
-
-| Skúška | Ako | Kritérium |
-|---|---|---|
-| Výšivka | vyšiť na šiltovku, šírka 5 cm, a na hruď trička, 8 cm | čitateľné, žiadna čiara tenšia ako cca 1 mm **[overiť s tým, kto robí puncho výšivky]** |
-| Fólia | vyrezať na Rolande z jednej farby | žiadne časti, ktoré pri vyberaní odpadnú |
-| Favicon | zmenšiť na 32 × 32 px | rozpoznateľná značka |
-| Jedna farba | čierna na bielej a biela na čiernej | funguje bez farby |
-
-Návrh tvaru:
-- slovo „STUDIOSTARS“ alebo „STUDIO STARS“ v jednej farbe, rovnakým písmom ako web,
-- jednoduchá značka z hrubších ťahov, napríklad hviezda zo 4 až 5 rovných čiar, ako keby bola vyšitá saténovým stehom. Funguje aj samostatne ako favicon a nášivka.
-
-Logo musí schváliť majiteľka. Je to jej firma a jej značka. Kým ho neschváli, web môže bežať s dočasným textovým logom.
+Na prefarbenie treba logo vo vektore (SVG, AI, EPS alebo PDF). Ak ho majiteľka nemá, tvar loga sa obkreslí do SVG podľa PNG.
 
 ### Farby [návrh]
 
 Prax z návodov znie: jedna farba na akcent, jedna na text a jedna na pozadie. Všetko plné plochy, bez prechodov. **[overené: /g/claude-design-stitch]**
 
-Akcent nevymýšľaj od stola. Odfoť cievky nití, ktoré dielňa naozaj používa, a vyber z nich jednu výraznú farbu. Farba značky tak bude farba skutočnej nite.
+Logo bude v jednej farbe, tmavé na svetlom pozadí a svetlé na tmavom. Výrazná farba značky bude na plochách a tlačidlách webu.
 
-Na vybraný hero (pozri časť 4) sa hodia dva smery:
-
-| Smer | Pozadie | Text | Akcent | Kedy |
+| Smer | Plocha značky | Text a logo | Svetlé pozadie | Kedy |
 |---|---|---|---|---|
-| A, Dielňa | surové plátno `#F1ECE2` | atrament `#151515` | oranžová niť, okolo `#E8572A` | svetlý web, tmavý je len úvod s videom |
-| B, Noc a niť | takmer čierna `#111111` | plátno `#EEEAE3` | žltá niť, okolo `#F2C230` | tmavý web, farby nití svietia ako v referencii Cosmos Lac |
+| A, Žltá | `#F2C230` | atrament `#151515` | `#FAF7F0` | najvýraznejšie, ako referencia Mammoth Murals v časti 4 |
+| B, Oranžová | `#E8572A` | atrament `#151515` | plátno `#F1ECE2` | teplejšie, stále výrazné |
+| C, Tmavomodrá ostáva | jedna výrazná farba z A alebo B | tmavomodrá `#1F2A40` | `#F7F5F0` | ak chce majiteľka zachovať tmavomodrú z pôvodného loga |
 
-Hex hodnoty sú len štartovací bod. Finálny akcent vyber z fotky nite a over kontrast tlačidla, aspoň 4,5 : 1 pre text.
-
-Ak chce majiteľka tmavomodrú zachovať, dá sa použiť ako farba textu namiesto čiernej (`#1F2A40`). Bronzový prechod ide preč.
+Hex hodnoty sú štartovací bod. Pred použitím over kontrast textu na ploche, aspoň 4,5 : 1. Žltá a oranžová potrebujú tmavý text, biely na nich neprejde.
 
 ### Písmo [návrh]
 
@@ -96,55 +75,45 @@ Poradie je podľa toho, čo blokuje najviac:
 
 1. **Obchodné meno, sídlo a IČO**, prípadne IČ DPH. Zákon ich vyžaduje na webe.
 2. **Telefón a e-mail** a či chce e-mail na doméne (info@…).
-3. **Súhlas s novým logom a farbami.**
+3. **Logo vo vektore** a súhlas so zmenou farieb.
 4. **Doména.** Kúpiť `studiostars.sk` alebo `studiostars-presov.sk` na jej meno alebo jej firmu, nie na teba. Doménu .sk nepredáva Cloudflare, kupuje sa u slovenského registrátora. **[overené: /g/portfolio]**
 5. **Ceny „od“** pre šesť položiek: hrnček s fotkou, tričko s potlačou, vyšité logo, nášivka, baner za m² a polep za m².
 6. **Bežný termín výroby a minimálne množstvá.**
 7. **Doprava.** Len osobný odber, alebo aj kuriér či Zásielkovňa? Na e-shope to rozhoduje veľa.
 8. **Hrubá adresa** (ulica stačí, číslo môže byť skryté) pre Firemný profil Google.
-9. **Typ vyšívacieho stroja a tlačiarne** a čo znamená „siaxi“.
-10. **Súhlas zákazníkov**, ak sa ich zákazky majú objaviť na webe alebo vo videu.
+9. **Fotky hotových zákaziek** do sekcie ukážok a súhlas zákazníkov, ak je na nich ich logo.
 
 ---
 
 ## 4. Hero sekcia, výber zo Supahero
 
-Prezrel som všetkých 573 hero sekcií. Väčšina sú SaaS produkty, AI nástroje a osobné portfóliá, ktoré sa na dielňu nehodia. Vybral som šesť, ktoré riešia podobnú vec ako StudioStars: remeslo, materiál, výrobu alebo službu pre firmy. Porovnanie je v obrázku `plan/hero-kandidati.jpg`.
+Prezrel som všetkých 573 hero sekcií. Väčšina sú SaaS produkty, AI nástroje a osobné portfóliá, ktoré sa na dielňu nehodia. Hero StudioStars musí fungovať bez videa a bez fotiek, lebo vlastné fotky zatiaľ nie sú a fotky z fotobánk sa nepoužijú. Preto vyhráva typografia a plná farba značky.
 
-### Hlavný vzor, Cosmos Lac
-
-- Supahero: https://supahero.io/hero/cosmos-lac
-- Živá stránka: https://cosmoslac.com/
-
-Výrobca sprejových farieb. Celá prvá obrazovka je makro záber na materiál, teda rady plechoviek, na čiernom pozadí. Vľavo dole je úzky hrubý nadpis veľkými písmenami, pod ním dva riadky textu. Logo je vľavo hore a navigácia je malá vpravo hore.
-
-Prečo práve tento:
-- **Sedí to na plánované video.** Plechovky stačí nahradiť záberom zblízka na ihlu, ktorá šije, alebo na rad farebných cievok. Princíp je rovnaký: materiál sám je obrázok.
-- **Tmavé pozadie** nechá vyniknúť farby nití. Text na ňom je dobre čitateľný bez efektov.
-- **Nadpis je vľavo dole**, takže stredu obrazu, kde sa šije, nič neprekáža.
-- Nemá nič z 17 znakov AI: žiadne kartičky, odznaky ani prechody.
-
-### Čo doplniť z Mammoth Murals
+### Hlavný vzor, Mammoth Murals
 
 - Supahero: https://supahero.io/hero/mammoth-murals
 - Živá stránka: https://mammothmurals.com/
 
-Firma, ktorá maľuje steny pre firmy. Je to teda podobná B2B služba ako StudioStars. Hero je veľký nadpis, jedna konkrétna veta, komu a čo robia, dve tlačidlá vedľa seba a malé video v rohu.
+Firma, ktorá maľuje steny pre firmy, teda podobná služba ako StudioStars. Celá prvá obrazovka je jedna plná žltá plocha. Na nej je obrovský úzky nadpis veľkými písmenami na tri riadky. Vľavo dole je jedna veta, komu a čo robia, a pod ňou dve tlačidlá vedľa seba. Logo je vľavo hore, tri odkazy sú v strede a tlačidlo kontaktu vpravo hore.
 
-Z Cosmos Lac sa preberá vzhľad. Z Mammoth Murals sa preberá **štruktúra textu**: nadpis, jedna veta, hlavné a vedľajšie tlačidlo. Cosmos Lac totiž nemá výraznú výzvu na akciu a StudioStars potrebuje dopyty.
+Prečo práve tento:
+- **Funguje bez fotiek.** Celý dojem robí písmo a jedna farba. Malý obrázok vpravo dole sa dá vynechať a doplniť neskôr, keď bude skutočná fotka zákazky.
+- **Je to služba pre firmy** s jasnou výzvou na akciu. StudioStars potrebuje dopyty.
+- **Nadpis hovorí, čo robia**, nie slogan.
+- Nemá nič z 17 znakov AI: žiadne kartičky, odznaky, prechody ani sklo.
 
-### Ďalšie štyri, ktoré obstáli
+### Alternatíva, 200/0
 
-| Hero | Čo z neho vziať | Prečo nie ako hlavný |
-|---|---|---|
-| Brant (brant-paints.webflow.io) | produkt zblízka v tmavom, nadpis vľavo dole hovorí presne, čo robia | takmer to isté ako Cosmos Lac, ale slabšie |
-| 200/0 (200pct.com) | obrovská typografia s malým videom vloženým medzi slová | na mobile sa veľké slová lámu na kúsky |
-| The Shirt by Matthew | textil, jednoduchosť, jeden produkt | módna značka, nie dielňa so službami |
-| Biograph | celoplošná fotka a krátky nadpis vľavo dole | málo textu pre službu, ktorá potrebuje vysvetliť, čo robí |
+- Supahero: https://supahero.io/hero/200-studio
+- Živá stránka: https://200pct.com/
+
+Obrovský nadpis cez celú šírku na svetlom pozadí. Medzi slová je vložený malý obrázok. Tento vzor sa hodí, ak chceš svetlý web a neskôr do nadpisu jednu fotku zákazky. Na mobile sa veľké slová lámu, treba to postrážiť.
+
+Porovnanie všetkých kandidátov je v obrázku `plan/hero-kandidati.jpg`. Cosmos Lac, Brant a Biograph stoja na veľkej fotke alebo videe, preto teraz nevyhovujú.
 
 ### Ako bude vyzerať hero StudioStars [návrh]
 
-Na počítači je video na celú obrazovku, logo vľavo hore. Vpravo hore tri odkazy (Služby, Ukážky, Kontakt) a tlačidlo „Napísať dopyt“. Vľavo dole je tento text.
+Na počítači je celá plocha vo farbe značky. Logo je vľavo hore, vpravo hore tri odkazy (Služby, Ukážky, Kontakt) a tlačidlo „Napísať dopyt“. Cez väčšinu plochy je nadpis a vľavo dole veta s tlačidlami.
 
 > **Výšivky, potlač a banery v Prešove**
 > Firemné oblečenie s vyšitým logom, klubové nášivky, dresy, hrnčeky s fotkou aj banery. Napíšte nám, čo potrebujete, a do 24 hodín v pracovných dňoch dostanete návrh s cenou.
@@ -153,55 +122,23 @@ Na počítači je video na celú obrazovku, logo vľavo hore. Vpravo hore tri od
 
 Texty sú z kontextu, nič som nepridal.
 
-Na mobile (375 až 390 px) video na výšku zaberie hornú časť obrazovky, zhruba 55 až 60 %. Pod ním je nadpis, veta a hlavné tlačidlo na plnom tmavom pozadí, nie cez video. Nadpis aj tlačidlo musia byť vidieť bez skrolovania. **[overené: požiadavka z promptu Supahero na /g/inspo-78]**
+Na mobile (375 až 390 px) je to isté pod sebou. Nadpis sa zmenší tak, aby nadpis aj hlavné tlačidlo boli vidieť bez skrolovania. **[overené: požiadavka z promptu Supahero na /g/inspo-78]**
 
-Video má tieto parametre.
-- slučka 6 až 10 sekúnd bez zvuku,
-- dve verzie, na šírku pre počítač a na výšku pre mobil,
-- súbor do 1 až 2 MB,
-- kým sa načíta, ukáže sa statický obrázok, teda poster,
-- pri zapnutom obmedzení pohybu (`prefers-reduced-motion`) a pri šetrení dát sa zobrazí len poster.
-
-Animácie živej stránky na screenshote nevidno. Cosmos Lac aj Mammoth Murals si otvor sám na mobile aj na počítači a pohyb mi opíš vlastnými slovami. Tak to radí aj návod. **[overiť: živé stránky som neotváral, videl som len screenshoty zo Supahero]**
+Animácie živej stránky na screenshote nevidno. Mammoth Murals si otvor sám na mobile aj na počítači a pohyb mi opíš vlastnými slovami. Tak to radí aj návod. **[overiť: živú stránku som neotváral, videl som len screenshot zo Supahero]**
 
 ---
 
-## 5. Natáčanie, zoznam záberov
-
-Bez vlastných záberov web nebude vyzerať ako na referenciách. Všetko sa dá natočiť mobilom.
-
-Pravidlá natáčania
-- statív alebo telefón opretý o niečo pevné,
-- rovnaké svetlo vo všetkých záberoch, ideálne denné z okna z jednej strany a bez blesku,
-- 4K a 30 snímok za sekundu (60 pre spomalenie),
-- každý záber natočiť raz na šírku a raz na výšku,
-- žiadne logá zákazníkov bez ich súhlasu, najlepšie šiť vlastné nové logo,
-- pozadie upratané, ideálne tmavá látka alebo stôl.
-
-Zábery podľa priority
-1. Ihla vyšívacieho stroja zblízka, ako šije logo. Toto je hlavné video do úvodu, stačí 15 až 20 sekúnd.
-2. Rad farebných cievok nití, pomalý pohyb kamery pozdĺž nich.
-3. Roland pri tlači a pri orezávaní fólie.
-4. Tepelný lis, ako sa otvára a ako sa odlepuje fólia z hotového trička.
-5. Hrnček vyťahovaný z lisu.
-6. Hotové veci na jednom stole: šiltovka, nášivka, tričko, hrnček a kus baneru.
-7. Ruky pri práci, bez tváre, ak majiteľka nechce byť na webe.
-
-Tie isté zábery poslúžia aj na Instagram, Facebook a TikTok. Tieto kanály sú v stratégii na druhom mieste.
-
----
-
-## 6. Technológia
+## 5. Technológia
 
 ### Čo použiť [návrh]
 
 | Vec | Voľba | Dôvod |
 |---|---|---|
-| Rámec | **Astro** | z jednoduchých stránok posiela takmer nulový JavaScript, video a obrázky optimalizuje sám a neskôr zvládne aj produkty |
+| Rámec | **Astro** | z jednoduchých stránok posiela takmer nulový JavaScript, obrázky optimalizuje sám a neskôr zvládne aj produkty |
 | Štýly | CSS premenné ako tokeny, Tailwind v4 je voliteľný | farby, písmo a rozostupy na jednom mieste |
 | Komponenty | **bez shadcn/ui** na verejnom webe | na marketingovom webe je hlavným zdrojom „šablónového“ vzhľadu, hodí sa skôr do aplikácií |
 | Ikony | Lucide alebo Phosphor, len kde nahrádzajú slovo (menu, zavrieť, šípka) | pravidlo 2 |
-| Pohyb | žiadna knižnica na začiatok, GSAP až ak sa rozhodne pre animácie | pravidlo 17, video robí pohyb |
+| Pohyb | žiadna knižnica na začiatok, GSAP až ak sa rozhodne pre animácie | pravidlo 17 |
 | Hosting | **Netlify** | Netlify Forms zvládne formulár aj s prílohou (logo, fotka) bez vlastného servera **[overiť aktuálne limity bezplatného plánu pri registrácii]** |
 | Doména | .sk u slovenského registrátora, na majiteľku | pozri časť 3 |
 
@@ -217,7 +154,7 @@ Repozitár `web-build` má v `CLAUDE.md` inštrukcie na úplne iný typ práce. 
 
 ---
 
-## 7. Postup krok za krokom
+## 6. Postup krok za krokom
 
 ### Krok 1, podklady a rozhodnutia, 1 týždeň popri tom
 
@@ -225,27 +162,22 @@ Repozitár `web-build` má v `CLAUDE.md` inštrukcie na úplne iný typ práce. 
 - Kúp doménu na jej meno.
 - Rozhodnite rozpor o animáciách z časti 1.
 
-### Krok 2, značka, 1 až 2 večery
+### Krok 2, farby, písmo a tokeny, 1 večer
 
-Logo, farby, písmo a tokeny. Najrýchlejšie to ide v **Claude Design** (claude.ai/design), ktorý je v cene predplatného Claude Pro. **[overené: /g/claude-design-stitch]** Bezplatná alternatíva je Google Stitch.
+Vyber farebný smer z časti 2, prefarbi logo a zapíš tokeny. Najrýchlejšie to ide v **Claude Design** (claude.ai/design), ktorý je v cene predplatného Claude Pro. **[overené: /g/claude-design-stitch]** Bezplatná alternatíva je Google Stitch.
 
-Pozor: podľa návodu Claude Design nevie generovať vlastné obrázky ani logá. Logo ako jednoduchý tvar z ťahov a písma však vie Claude nakresliť priamo ako SVG kód. Na takéto logo to stačí.
-
-Prompt, upravený z master promptu návodu /g/claude-design-system:
+Prompt, upravený z /g/claude-design-stitch:
 
 ```
-Postav design systém pre StudioStars, dielňu v Prešove na výšivky, nášivky, sublimačnú potlač a banery.
-Cieľová audiencia: firmy a živnostníci v Prešove, kluby a školy, ľudia, ktorí hľadajú darček s fotkou alebo menom.
-Hlavný benefit: výšivka, nášivky, potlač aj banery na jednom mieste, od malého množstva, s návrhom a cenou do 24 hodín v pracovných dňoch.
-Vibe: remeselný, priamy, lokálny, súčasný, bez luxusu.
-Farby: [vybraný smer A alebo B z plánu], všetko plné plochy, žiadne prechody.
+Ulož si toto ako design systém StudioStars a od teraz z neho skladaj každý výstup.
+StudioStars je dielňa v Prešove na výšivky, nášivky, sublimačnú potlač a banery.
+Logo: priložené. Tvar nemeň, len farbu. Tmavá verzia na svetlom pozadí, svetlá na tmavom a na ploche značky.
+Farby: plocha značky [hex], text [hex], pozadie [hex]. Všetko plné plochy, žiadne prechody.
 Písmo: Archivo, nadpisy úzke a hrubé, text normálny, jedno písmo v dvoch hrúbkach.
-Logo: 3 varianty, jednofarebné. Musia sa dať vyšiť na šiltovku v šírke 5 cm a vyrezať z jednej fólie, takže žiadne prechody a žiadne čiary tenšie ako 1 mm v tej veľkosti. Jedna samostatná značka, ktorá funguje ako favicon 32 px.
-Pravidlá: žiadne karty s farebným pruhom na boku, žiadne emoji, žiadne ikony vo farebných štvorčekoch, tlačidlá 8 px radius, fotky bez zaoblenia, hierarchia typografiou a medzerami.
-Export: logá ako SVG, tokeny ako design-tokens.json a ako CSS premenné.
+Odstupy: 4 px mriežka. Tlačidlá 8 px radius, fotky bez zaoblenia.
+Zakázané: karty s farebným pruhom na boku, emoji, ikony vo farebných štvorčekoch, žiara, sklo, dlhé pomlčky v texte.
+Export: logo v oboch farbách ako SVG, tokeny ako design-tokens.json a ako CSS premenné.
 ```
-
-Výsledok skontroluj štyrmi skúškami z časti 2. Logo naozaj vyšite a vyrežte, nestačí obrazovka.
 
 ### Krok 3, obsah, 1 večer
 
@@ -266,31 +198,26 @@ Hlavný nadpis a vetu pod ním môžeš ešte preveriť „turnajom“ z /g/fabl
 - konkurent chcemtricko.sk,
 - copywriter.
 
-### Krok 4, natáčanie, 1 popoludnie v dielni
+### Krok 4, hero, 1 večer
 
-Podľa časti 5. Natoč skôr, ako začneš stavať, lebo na videu stojí celý úvod.
-
-### Krok 5, hero, 1 večer
-
-Prompt je upravený z návodu /g/inspo-78. Prilož screenshot Cosmos Lac a Mammoth Murals:
+Prompt je upravený z návodu /g/inspo-78. Prilož screenshot Mammoth Murals:
 
 ```
-Prikladám dva screenshoty hero sekcií zo Supahero. Postav podľa nich hero sekciu webu StudioStars.
-Z prvého (Cosmos Lac) preber: video na celú plochu, tmavé pozadie, úzky hrubý nadpis vľavo dole, malú navigáciu vpravo hore.
-Z druhého (Mammoth Murals) preber: pod nadpisom jedna veta a dve tlačidlá vedľa seba, hlavné plné a vedľajšie obrysové.
+Prikladám screenshot hero sekcie zo Supahero. Postav podľa neho hero sekciu webu StudioStars. Zo vzoru beriem rozloženie, obsah a značka ostávajú moje.
+Zo vzoru preber: celá plocha jednou plnou farbou, obrovský úzky nadpis veľkými písmenami, vľavo dole jedna veta a dve tlačidlá vedľa seba (hlavné plné, vedľajšie obrysové), logo vľavo hore, odkazy a tlačidlo kontaktu hore.
+Obrázok vpravo dole vynechaj.
 Moje ostáva: texty z obsah.md, logo, farby a písmo z tokenov. Žiadne natvrdo zapísané farby ani veľkosti.
-Video: hero-sirka.mp4 pre počítač a hero-vyska.mp4 pre mobil, bez zvuku, v slučke, s posterom. Pri prefers-reduced-motion a pri Save-Data ukáž len poster.
-Na mobile od 375 px je video hore a text s tlačidlom pod ním na plnom pozadí. Nadpis a hlavné tlačidlo musia byť vidieť bez skrolovania.
+Na mobile od 375 px sa to poskladá pod seba. Nadpis a hlavné tlačidlo musia byť vidieť bez skrolovania.
 Nepridávaj prechody farieb, žiaru, sklo, štítky nad nadpisom ani animácie pri skrolovaní.
 Na konci sprav screenshoty na 390 a 1440 px a skontroluj ich podľa pravidiel „Dizajn bez AI vzorov“ v CLAUDE.md.
 ```
 
-### Krok 6, zvyšok webu, 2 až 4 večery
+### Krok 5, zvyšok webu, 2 až 4 večery
 
 Po sekciách, každá s kontrolou screenshotom. Najprv statické. Pre túto firmu odporúčam toto.
 
 - **Služby** nie ako tri rovnaké karty s ikonou (pravidlo 4), ale ako **tabuľka** so stĺpcami služba, na čo, od koľko kusov, cena od. Je to konkrétne a dá sa to porovnať.
-- **Pre koho** ako tri skupiny z kontextu, každá s jedným skutočným príkladom a fotkou zákazky.
+- **Pre koho** ako tri skupiny z kontextu, každá s jedným skutočným príkladom.
 - **Ako objednať** ako štyri očíslované kroky z kontextu. Žiadne fajky (pravidlo 12).
 - **Ukážky prác** ako mriežka skutočných fotiek s pomerom strán 4:3. Kým fotky nie sú, sekcia sa nezobrazí.
 - **Formulár** s poľami meno, telefón alebo e-mail, služba, počet kusov, popis a príloha. Pri formulári krátka informácia o spracovaní osobných údajov.
@@ -298,15 +225,15 @@ Po sekciách, každá s kontrolou screenshotom. Najprv statické. Pre túto firm
 
 Na konci spusti Lighthouse a dotiahni výkon aj prístupnosť aspoň na 90.
 
-### Krok 7, spustenie
+### Krok 6, spustenie
 
 - Nasaď na Netlify ešte počas stavby a iteruj na živej adrese. **[overené: tip z /g/high-end-weby]**
 - Pripoj doménu a e-mail na doméne.
-- Založ Firemný profil Google ako firmu bez verejnej predajne, s oblasťou pôsobenia Prešov. Pridaj fotky a odkaz na web.
+- Založ Firemný profil Google ako firmu bez verejnej predajne, s oblasťou pôsobenia Prešov. Pridaj odkaz na web.
 - Pridaj web do Google Search Console.
 - Lišta na cookies bude len vtedy, ak sa pridá meranie návštevnosti.
 
-### Krok 8, kontrola hotového webu
+### Krok 7, kontrola hotového webu
 
 Prompt z /g/ai-dizajn-znaky:
 
@@ -316,7 +243,7 @@ Otvor [adresa webu], sprav screenshot na mobile aj na počítači a prejdi ho po
 
 ---
 
-## 8. E-shop neskôr
+## 7. E-shop neskôr
 
 ### Čo z toho vyplýva pre web už teraz
 
@@ -350,28 +277,26 @@ Moje odporúčanie, keď príde čas: **Shoptet alebo Shopify**, podľa toho, č
 
 ---
 
-## 9. Nástroje z návodov a ich využitie
+## 8. Nástroje z návodov a ich využitie
 
 | Nástroj | Na čo pri StudioStars | Cena podľa návodu |
 |---|---|---|
-| Claude Design | logo, tokeny, prvý návrh sekcií | v cene Claude Pro |
+| Claude Design | prefarbenie loga, tokeny, prvý návrh sekcií | v cene Claude Pro |
 | Google Stitch | bezplatná alternatíva k Claude Design | zadarmo |
 | Supahero | hero, už vybrané | zadarmo |
 | Inspora | ďalšie vzory štýlu podľa screenshotu | zadarmo |
 | Paper alebo pen.dev | plátno, kde agent kreslí z tokenov, ak chceš ladiť ručne | Paper Free 100 volaní MCP týždenne |
 | Savee | knižnica referencií pre agenta, na tento projekt netreba | od 9 $ mesačne |
-| Paper Animation | vystrihnutý produkt (hrnček, nášivka) ako animácia do reklamy | zadarmo s vodoznakom |
-| Tripo | 3D model z fotky, napríklad hrnček. Na tento web sa nehodí, pôsobil by ako efekt navyše | podľa plánu |
 | GSAP, Lenis | len ak sa rozhodne pre animácie | zadarmo |
 
 Ceny sú prevzaté z návodov (stav október a november 2026), sám som ich neoveroval.
 
 ---
 
-## 10. Čo som urobil a čo nie
+## 9. Čo som urobil a čo nie
 
 - Prečítal som všetkých 14 návodov zo sekcie „Weby a dizajn“ a 10 súvisiacich na patriksystems.sk.
 - Prezrel som náhľady všetkých 573 hero sekcií zo Supahero a 10 kandidátov vo veľkom rozlíšení.
-- Živé stránky referencií (cosmoslac.com, mammothmurals.com) som neotváral, takže ich animácie a mobilnú verziu nepoznám.
+- Živé stránky referencií (mammothmurals.com, 200pct.com) som neotváral, takže ich animácie a mobilnú verziu nepoznám.
 - Písmo Archivo a slovenskú diakritiku som nekontroloval vyrenderovaním.
 - Ceny hostingu, domén a e-shopových platforiem som neoveroval.
