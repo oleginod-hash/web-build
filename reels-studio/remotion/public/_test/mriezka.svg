@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<rect width="1080" height="1920" fill="#262626"/>
+<g stroke="#555" stroke-width="4">
+<line x1="0" y1="480" x2="1080" y2="480"/><line x1="0" y1="960" x2="1080" y2="960"/><line x1="0" y1="1440" x2="1080" y2="1440"/>
+<line x1="270" y1="0" x2="270" y2="1920"/><line x1="540" y1="0" x2="540" y2="1920"/><line x1="810" y1="0" x2="810" y2="1920"/>
+</g>
+<circle cx="540" cy="960" r="140" fill="none" stroke="#BDBDBD" stroke-width="10"/>
+<text x="540" y="985" font-family="sans-serif" font-size="70" fill="#BDBDBD" text-anchor="middle">TEST</text>
+</svg>
