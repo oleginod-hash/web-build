@@ -509,18 +509,52 @@
    "sk": "Koľko peňazí zostalo v banke?",
    "en": "How much is left in the bank?"
   },
-  "pozadie": "assets/pozadia/javisko-otvorene.png",
-  "postava": "assets/postavy/rozpravac-ukazuje.png"
+  "pozadie": "kresba:trezor",
+  "obraz": "kresba:kopka-penazi"
  },
  "zabery": [
   {
    "id": "R03-S1-Z1",
    "zaciatok": 0,
    "koniec": 3,
-   "typ": "AI",
-   "kamera": "K1",
-   "asset": "assets/klipy/R03-S1-Z1.mp4",
-   "popis": "Rozprávač na javisku pokrčí plecami a rozhodí rukami: otázka",
+   "typ": "REMOTION",
+   "kamera": "K2",
+   "asset": "kresba:trezor",
+   "popis": "Trezor: kôpky peňazí jedna po druhej odchádzajú zo stola preč",
+   "objekty": [
+    {
+     "asset": "kresba:kopka-penazi",
+     "x": 300,
+     "y": 1244,
+     "sirka": 150,
+     "doX": 1400,
+     "zaciatok": 0.6
+    },
+    {
+     "asset": "kresba:kopka-penazi",
+     "x": 420,
+     "y": 1244,
+     "sirka": 150,
+     "doX": 1520,
+     "zaciatok": 0.8
+    },
+    {
+     "asset": "kresba:kopka-penazi",
+     "x": 540,
+     "y": 1244,
+     "sirka": 150,
+     "doX": 1640,
+     "zaciatok": 1.0
+    },
+    {
+     "asset": "kresba:kopka-penazi",
+     "x": 660,
+     "y": 1244,
+     "sirka": 150,
+     "doX": 1760,
+     "zaciatok": 1.2000000000000002
+    }
+   ],
    "texty": [
     {
      "sablona": "nadpis",
@@ -538,35 +572,36 @@
    "koniec": 6,
    "typ": "REMOTION",
    "kamera": "K2",
-   "asset": "assets/pozadia/trezor.png",
-   "popis": "Trezor banky; vkladatelia prinesú tri kôpky peňazí",
+   "asset": "kresba:trezor",
+   "popis": "Vkladatelia prídu s peniazmi, na stole pribudnú kôpky",
    "objekty": [
     {
-     "asset": "assets/postavy/komparz-vkladatelia.png",
-     "x": 300,
-     "y": 1250,
-     "sirka": 480
+     "asset": "kresba:dav-s-penazmi",
+     "x": -250,
+     "y": 1175,
+     "sirka": 500,
+     "doX": 300
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 620,
-     "y": 1180,
-     "sirka": 200,
-     "zaciatok": 0.4
-    },
-    {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 760,
-     "y": 1180,
-     "sirka": 200,
-     "zaciatok": 0.7
-    },
-    {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 690,
-     "y": 1060,
-     "sirka": 200,
+     "asset": "kresba:kopka-penazi",
+     "x": 640,
+     "y": 1232,
+     "sirka": 180,
      "zaciatok": 1.0
+    },
+    {
+     "asset": "kresba:kopka-penazi",
+     "x": 820,
+     "y": 1232,
+     "sirka": 180,
+     "zaciatok": 1.3
+    },
+    {
+     "asset": "kresba:kopka-penazi",
+     "x": 730,
+     "y": 1098,
+     "sirka": 180,
+     "zaciatok": 1.6
     }
    ],
    "texty": [
@@ -586,39 +621,38 @@
    "koniec": 9,
    "typ": "REMOTION",
    "kamera": "K3",
-   "popis": "Kôpka peňazí odíde z trezoru do reštaurácie, malá rezerva zostane",
+   "popis": "Väčšina peňazí odíde z trezoru do reštaurácie, malá rezerva zostane",
    "vrstvy": [
     {
-     "asset": "assets/pozadia/trezor.png",
+     "asset": "kresba:trezor",
      "hlbka": 0
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
+     "asset": "kresba:kopka-penazi",
      "hlbka": 1,
      "umiestnenie": {
-      "x": 260,
-      "y": 1150,
-      "sirka": 160
+      "x": 220,
+      "y": 1248,
+      "sirka": 140
      }
     },
     {
-     "asset": "assets/objekty/restauracia.png",
+     "asset": "kresba:restauracia",
      "hlbka": 2,
      "umiestnenie": {
-      "x": 800,
-      "y": 1100,
-      "sirka": 420
+      "x": 830,
+      "y": 1110,
+      "sirka": 380
      }
     }
    ],
    "objekty": [
     {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 330,
-     "y": 1180,
+     "asset": "kresba:kopka-penazi",
+     "x": 360,
+     "y": 1218,
      "sirka": 220,
      "doX": 780,
-     "doY": 1250,
      "zaciatok": 0.3
     }
    ],
@@ -639,20 +673,20 @@
    "koniec": 12.5,
    "typ": "REMOTION",
    "kamera": "K2",
-   "asset": "assets/pozadia/trezor.png",
-   "popis": "Učebnica sa otvorí v prázdnom trezore, zostala iba malá kôpka",
+   "asset": "kresba:trezor",
+   "popis": "Na stole otvorená učebnica a malá kôpka: podľa učebnice zostalo pol milióna",
    "objekty": [
     {
-     "asset": "assets/objekty/ucebnica.png",
-     "x": 540,
-     "y": 1150,
-     "sirka": 520
+     "asset": "kresba:ucebnica",
+     "x": 470,
+     "y": 1138,
+     "sirka": 500
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 820,
-     "y": 1300,
-     "sirka": 150,
+     "asset": "kresba:kopka-penazi",
+     "x": 860,
+     "y": 1248,
+     "sirka": 140,
      "zaciatok": 0.6
     }
    ],
@@ -673,14 +707,14 @@
    "koniec": 14.5,
    "typ": "REMOTION",
    "kamera": "K1",
-   "asset": "assets/pozadia/javisko-otvorene.png",
-   "popis": "Rozprávač ukazuje na oponu, ktorá sa začne zaťahovať",
+   "asset": "kresba:javisko",
+   "popis": "Banka ako kulisa na javisku, opona sa začne zaťahovať",
    "objekty": [
     {
-     "asset": "assets/postavy/rozpravac-ukazuje.png",
-     "x": 330,
-     "y": 1200,
-     "sirka": 520
+     "asset": "kresba:banka-fasada",
+     "x": 540,
+     "y": 1039,
+     "sirka": 560
     }
    ]
   },
@@ -690,25 +724,25 @@
    "koniec": 19,
    "typ": "REMOTION",
    "kamera": "K2",
-   "asset": "assets/pozadia/zakulisie.png",
-   "popis": "Zákulisie trezoru: vklady stoja na mieste a pribudne nová kôpka",
+   "asset": "kresba:zakulisie",
+   "popis": "Zákulisie: vklady stoja na mieste a pribudne nová kôpka",
    "objekty": [
     {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 360,
-     "y": 1180,
+     "asset": "kresba:kopka-penazi",
+     "x": 300,
+     "y": 1218,
      "sirka": 220
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
+     "asset": "kresba:kopka-penazi",
      "x": 500,
-     "y": 1180,
+     "y": 1218,
      "sirka": 220
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 720,
-     "y": 1180,
+     "asset": "kresba:kopka-penazi",
+     "x": 760,
+     "y": 1218,
      "sirka": 220,
      "zaciatok": 1.8
     }
@@ -733,24 +767,24 @@
    "popis": "Vľavo pôvodné vklady, vpravo nová pôžička; obe platia naraz",
    "vrstvy": [
     {
-     "asset": "assets/pozadia/zakulisie.png",
+     "asset": "kresba:zakulisie",
      "hlbka": 0
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
+     "asset": "kresba:kopka-penazi",
      "hlbka": 1,
      "umiestnenie": {
-      "x": 330,
-      "y": 1150,
+      "x": 300,
+      "y": 1195,
       "sirka": 280
      }
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
+     "asset": "kresba:kopka-penazi",
      "hlbka": 2,
      "umiestnenie": {
-      "x": 760,
-      "y": 1200,
+      "x": 780,
+      "y": 1202,
       "sirka": 260
      }
     }
@@ -772,20 +806,22 @@
    "koniec": 26,
    "typ": "REMOTION",
    "kamera": "K2",
-   "asset": "assets/pozadia/zakulisie.png",
-   "popis": "Rozprávač prekvapene ukazuje na novú kôpku",
+   "asset": "kresba:zakulisie",
+   "popis": "Úverová zmluva a vedľa nej nová kôpka, ktorá predtým nebola",
    "objekty": [
     {
-     "asset": "assets/postavy/rozpravac-prekvapeny.png",
+     "asset": "kresba:zmluva",
      "x": 330,
-     "y": 1200,
-     "sirka": 500
+     "y": 1147,
+     "sirka": 240,
+     "zaciatok": 0.2
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 760,
-     "y": 1200,
-     "sirka": 240
+     "asset": "kresba:kopka-penazi",
+     "x": 740,
+     "y": 1202,
+     "sirka": 260,
+     "zaciatok": 1.2
     }
    ],
    "texty": [
@@ -805,7 +841,7 @@
    "koniec": 30,
    "typ": "REMOTION",
    "kamera": "K4",
-   "asset": "assets/pozadia/mesto-vystavba.png",
+   "asset": "kresba:mesto",
    "popis": "Papierové mesto vo výstavbe, kamera ide zhora nadol",
    "texty": [
     {
@@ -824,27 +860,27 @@
    "koniec": 34,
    "typ": "REMOTION",
    "kamera": "K2",
-   "asset": "assets/pozadia/javisko-otvorene.png",
+   "asset": "kresba:javisko",
    "popis": "Na javisku vyrastú tri fasády bánk, každá väčšia",
    "objekty": [
     {
-     "asset": "assets/objekty/banka-fasada.png",
-     "x": 270,
-     "y": 1180,
-     "sirka": 300
+     "asset": "kresba:banka-fasada",
+     "x": 230,
+     "y": 1179,
+     "sirka": 260
     },
     {
-     "asset": "assets/objekty/banka-fasada.png",
-     "x": 560,
-     "y": 1120,
-     "sirka": 380,
+     "asset": "kresba:banka-fasada",
+     "x": 520,
+     "y": 1141,
+     "sirka": 340,
      "zaciatok": 0.5
     },
     {
-     "asset": "assets/objekty/banka-fasada.png",
-     "x": 830,
-     "y": 1060,
-     "sirka": 460,
+     "asset": "kresba:banka-fasada",
+     "x": 820,
+     "y": 1104,
+     "sirka": 420,
      "zaciatok": 1.0
     }
    ],
@@ -865,13 +901,13 @@
    "koniec": 37,
    "typ": "REMOTION",
    "kamera": "K1",
-   "asset": "assets/pozadia/javisko-otvorene.png",
-   "popis": "Vkladatelia s prázdnymi rukami; úspory nepribudli",
+   "asset": "kresba:javisko",
+   "popis": "Ľudia s prázdnymi rukami: úspory nepribudli",
    "objekty": [
     {
-     "asset": "assets/postavy/komparz-vkladatelia.png",
+     "asset": "kresba:dav-prazdne-ruky",
      "x": 540,
-     "y": 1230,
+     "y": 1140,
      "sirka": 640
     }
    ],
@@ -895,25 +931,25 @@
    "popis": "Mesto, mrakodrap a žeriav v troch vrstvách paralaxy",
    "vrstvy": [
     {
-     "asset": "assets/pozadia/mesto-vystavba.png",
+     "asset": "kresba:mesto",
      "hlbka": 0
     },
     {
-     "asset": "assets/objekty/mrakodrap.png",
+     "asset": "kresba:mrakodrap",
      "hlbka": 1,
      "umiestnenie": {
-      "x": 360,
-      "y": 980,
-      "sirka": 360
+      "x": 300,
+      "y": 910,
+      "sirka": 240
      }
     },
     {
-     "asset": "assets/objekty/zeriav.png",
+     "asset": "kresba:zeriav",
      "hlbka": 2,
      "umiestnenie": {
-      "x": 780,
-      "y": 1000,
-      "sirka": 460
+      "x": 770,
+      "y": 1031,
+      "sirka": 440
      }
     }
    ],
@@ -934,27 +970,27 @@
    "koniec": 44.5,
    "typ": "REMOTION",
    "kamera": "K2",
-   "asset": "assets/pozadia/zakulisie.png",
+   "asset": "kresba:zakulisie",
    "popis": "V zákulisí sa kôpky peňazí objavujú jedna po druhej z ničoho",
    "objekty": [
     {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 300,
-     "y": 1200,
+     "asset": "kresba:kopka-penazi",
+     "x": 290,
+     "y": 1225,
      "sirka": 200,
      "zaciatok": 0.3
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
+     "asset": "kresba:kopka-penazi",
      "x": 540,
-     "y": 1200,
+     "y": 1225,
      "sirka": 200,
      "zaciatok": 0.9
     },
     {
-     "asset": "assets/objekty/kopka-penazi.png",
-     "x": 780,
-     "y": 1200,
+     "asset": "kresba:kopka-penazi",
+     "x": 790,
+     "y": 1225,
      "sirka": 200,
      "zaciatok": 1.5
     }
@@ -976,14 +1012,14 @@
    "koniec": 48,
    "typ": "REMOTION",
    "kamera": "K6",
-   "asset": "assets/pozadia/zakulisie.png",
-   "popis": "Zoom-out na celé zákulisie s Rozprávačom",
+   "asset": "kresba:zakulisie",
+   "popis": "Zoom-out na celé zákulisie s veľkou kopou peňazí",
    "objekty": [
     {
-     "asset": "assets/postavy/rozpravac-zamysleny.png",
-     "x": 760,
-     "y": 1220,
-     "sirka": 460
+     "asset": "kresba:kopa-penazi",
+     "x": 540,
+     "y": 1064,
+     "sirka": 600
     }
    ]
   },
@@ -991,10 +1027,25 @@
    "id": "R03-S7-Z1",
    "zaciatok": 48,
    "koniec": 53,
-   "typ": "AI",
-   "kamera": "K5",
-   "asset": "assets/klipy/R03-S7-Z1.mp4",
-   "popis": "Orbit okolo zamysleného Rozprávača na javisku",
+   "typ": "REMOTION",
+   "kamera": "K2",
+   "asset": "kresba:javisko",
+   "popis": "Vľavo veľká kopa peňazí, vpravo osamelý sediaci človek",
+   "objekty": [
+    {
+     "asset": "kresba:kopa-penazi",
+     "x": 360,
+     "y": 1096,
+     "sirka": 520
+    },
+    {
+     "asset": "kresba:clovek-sediaci",
+     "x": 840,
+     "y": 1191,
+     "sirka": 240,
+     "zaciatok": 1.0
+    }
+   ],
    "texty": [
     {
      "sablona": "text",
@@ -1012,8 +1063,16 @@
    "koniec": 55,
    "typ": "REMOTION",
    "kamera": "K1",
-   "asset": "assets/pozadia/javisko-otvorene.png",
-   "popis": "Prázdne javisko, výzva na komentár",
+   "asset": "kresba:javisko",
+   "popis": "Sediaci človek uprostred javiska, výzva na komentár",
+   "objekty": [
+    {
+     "asset": "kresba:clovek-sediaci",
+     "x": 540,
+     "y": 1182,
+     "sirka": 260
+    }
+   ],
    "texty": [
     {
      "sablona": "text",
@@ -1031,14 +1090,40 @@
    "koniec": 58,
    "typ": "REMOTION",
    "kamera": "K2",
-   "asset": "assets/pozadia/trezor.png",
-   "popis": "Rovnaký trezor ako na začiatku, slučka",
+   "asset": "kresba:trezor",
+   "popis": "Rovnaký trezor ako na začiatku, kôpky znova odchádzajú (slučka)",
    "objekty": [
     {
-     "asset": "assets/objekty/kopka-penazi.png",
+     "asset": "kresba:kopka-penazi",
+     "x": 300,
+     "y": 1244,
+     "sirka": 150,
+     "doX": 1400,
+     "zaciatok": 0.3
+    },
+    {
+     "asset": "kresba:kopka-penazi",
+     "x": 420,
+     "y": 1244,
+     "sirka": 150,
+     "doX": 1520,
+     "zaciatok": 0.5
+    },
+    {
+     "asset": "kresba:kopka-penazi",
      "x": 540,
-     "y": 1180,
-     "sirka": 220
+     "y": 1244,
+     "sirka": 150,
+     "doX": 1640,
+     "zaciatok": 0.7
+    },
+    {
+     "asset": "kresba:kopka-penazi",
+     "x": 660,
+     "y": 1244,
+     "sirka": 150,
+     "doX": 1760,
+     "zaciatok": 0.9000000000000001
     }
    ]
   },
@@ -1048,16 +1133,8 @@
    "koniec": 60,
    "typ": "REMOTION",
    "kamera": "K1",
-   "asset": "assets/pozadia/javisko-otvorene.png",
-   "popis": "Rozprávač ukazuje na diváka: koľko zostalo?",
-   "objekty": [
-    {
-     "asset": "assets/postavy/rozpravac-ukazuje.png",
-     "x": 540,
-     "y": 1200,
-     "sirka": 520
-    }
-   ],
+   "asset": "kresba:trezor",
+   "popis": "Prázdny stôl v trezore: koľko zostalo?",
    "texty": [
     {
      "sablona": "nadpis",

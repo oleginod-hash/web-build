@@ -85,3 +85,13 @@ test("titulky, séria, zdroj", () => {
   assert.equal(textSerie(s, "en"), "TEMPLATE TEST · Part 1");
   assert.equal(textZdroja(s, "sk"), "Prof. Jiang Xueqin · Predictive History · Test šablóny #1 · prednáška 1. 1. 2025");
 });
+
+test("kresby: známe id prejde, neznáme je chyba", () => {
+  const s = structuredClone(testovacia);
+  const i = s.zabery.findIndex((z: { kamera: string }) => z.kamera !== "K3" && z.kamera !== "K5");
+  s.zabery[i].typ = "REMOTION";
+  s.zabery[i].asset = "kresba:trezor";
+  assert.doesNotThrow(() => validujScenu(s, ["trezor"]));
+  s.zabery[i].asset = "kresba:drak";
+  assert.throws(() => validujScenu(s, ["trezor"]), /neznáma kresba kresba:drak/);
+});

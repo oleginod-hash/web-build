@@ -37,7 +37,7 @@ export type Zaber = {
 export type Titulok = { zaciatok: number; koniec: number; text: string };
 export type Peciatka = { typ: TypPeciatky; zaciatok: number; koniec: number };
 export type Prechod = { typ: "opona"; zaciatok: number; zvuk?: string }; // STYL.md §7, trvá 1 s
-export type Cover = { titulok: DvojjazycnyText; pozadie?: string; postava?: string };
+export type Cover = { titulok: DvojjazycnyText; pozadie?: string; obraz?: string };
 export const DLZKA_OPONY_S = 1;
 
 export type Scena = {
@@ -63,8 +63,12 @@ export const MAX_TRVANIE_S = 180;
 
 export const jeVideo = (cesta: string) =>
   VIDEO_PRIPONY.some((p) => cesta.toLowerCase().endsWith(p));
+export const PREFIX_KRESBY = "kresba:";
+/** Asset kreslený kódom (remotion/src/kresba), nie súbor. */
+export const jeKresba = (asset: string) => asset.startsWith(PREFIX_KRESBY);
+let znameKresby: ReadonlySet<string> = new Set();
 const jeObraz = (cesta: string) =>
-  OBRAZ_PRIPONY.some((p) => cesta.toLowerCase().endsWith(p));
+  jeKresba(cesta) ? znameKresby.has(cesta.slice(PREFIX_KRESBY.length)) : OBRAZ_PRIPONY.some((p) => cesta.toLowerCase().endsWith(p));
 const jeAudio = (cesta: string) =>
   AUDIO_PRIPONY.some((p) => cesta.toLowerCase().endsWith(p));
 
@@ -117,8 +121,12 @@ const overUmiestnenie = (u: unknown, kde: string, chyby: string[]) => {
   if (!jeCislo(u.sirka) || (u.sirka as number) <= 0 || (u.sirka as number) > 4000) chyby.push(`${kde}.sirka: číslo v px (0 až 4000)`);
 };
 
-/** Overí surový JSON scény. Vráti scénu s doplnenými predvolenými hodnotami, alebo vyhodí chybu so všetkými nájdenými problémami. */
-export const validujScenu = (vstup: unknown): Scena => {
+/**
+ * Overí surový JSON scény. Vráti scénu s doplnenými predvolenými hodnotami, alebo vyhodí chybu so všetkými nájdenými problémami.
+ * `kresby` = id kresieb, ktoré knižnica pozná (asset "kresba:<id>").
+ */
+export const validujScenu = (vstup: unknown, kresby: readonly string[] = []): Scena => {
+  znameKresby = new Set(kresby);
   const chyby: string[] = [];
   if (!jeObj(vstup)) throw new Error("scena.json: koreň musí byť objekt");
   const s = vstup;
@@ -217,7 +225,7 @@ export const validujScenu = (vstup: unknown): Scena => {
             if (jeObj(v) && v.umiestnenie !== undefined) overUmiestnenie(v.umiestnenie, `${k}.vrstvy[${vi}].umiestnenie`, chyby);
             if (ch) chyby.push(`${k}.vrstvy[${vi}]: ${ch}`);
             else if (!jeObraz((v as Obj).asset as string))
-              chyby.push(`${k}.vrstvy[${vi}]: vrstva musí byť obrázok/SVG`);
+              chyby.push(`${k}.vrstvy[${vi}]: vrstva musí byť obrázok/SVG alebo známa kresba`);
           });
         }
         if (z.asset !== undefined) chyby.push(`${k}: K3 používa vrstvy, nie asset`);
@@ -228,7 +236,7 @@ export const validujScenu = (vstup: unknown): Scena => {
           const a = z.asset as string;
           if (z.typ === "AI" && !jeVideo(a)) chyby.push(`${k}: AI záber musí mať video klip`);
           if (z.typ !== "AI" && !jeObraz(a) && !jeVideo(a))
-            chyby.push(`${k}.asset: neznámy typ súboru ${a}`);
+            chyby.push(`${k}.asset: ${jeKresba(a) ? "neznáma kresba" : "neznámy typ súboru"} ${a}`);
         }
         if (z.vrstvy !== undefined) chyby.push(`${k}: vrstvy sú iba pre K3`);
       }
@@ -241,7 +249,7 @@ export const validujScenu = (vstup: unknown): Scena => {
           if (!jeObj(o)) return chyby.push(`${ko}: musí byť objekt`);
           const ch = chybaCesty(o.asset);
           if (ch) chyby.push(`${ko}.asset: ${ch}`);
-          else if (!jeObraz(o.asset as string)) chyby.push(`${ko}.asset: musí byť obrázok`);
+          else if (!jeObraz(o.asset as string)) chyby.push(`${ko}.asset: musí byť obrázok alebo známa kresba (${String(o.asset)})`);
           overUmiestnenie(o, ko, chyby);
           for (const kk of ["doX", "doY"] as const)
             if (o[kk] !== undefined && !jeCislo(o[kk])) chyby.push(`${ko}.${kk}: číslo v px`);
@@ -298,11 +306,12 @@ export const validujScenu = (vstup: unknown): Scena => {
     if (!jeObj(cover)) chyby.push("cover: musí byť objekt");
     else {
       overDvojjazycny(cover.titulok, "cover.titulok", chyby);
-      for (const k of ["pozadie", "postava"] as const) {
+      if (cover.postava !== undefined) chyby.push("cover.postava: pole sa už nepoužíva, použi cover.obraz");
+      for (const k of ["pozadie", "obraz"] as const) {
         if (cover[k] === undefined) continue;
         const ch = chybaCesty(cover[k]);
         if (ch) chyby.push(`cover.${k}: ${ch}`);
-        else if (!jeObraz(cover[k] as string)) chyby.push(`cover.${k}: musí byť obrázok`);
+        else if (!jeObraz(cover[k] as string)) chyby.push(`cover.${k}: musí byť obrázok alebo známa kresba`);
       }
     }
   }

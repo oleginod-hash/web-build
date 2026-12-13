@@ -44,8 +44,11 @@ for (const z of scena.zabery ?? []) {
 }
 for (const p of scena.prechody ?? []) if (p.zvuk) potrebne.add(p.zvuk);
 if (scena.vo?.[jazyk]) potrebne.add(scena.vo[jazyk]);
-if (coverArg) for (const k of ["pozadie", "postava"]) if (scena.cover?.[k]) potrebne.add(scena.cover[k]);
-const chybajuce = [...potrebne].filter((p) => typeof p === "string" && !fs.existsSync(path.join(remotionDir, "public", p)));
+if (coverArg) for (const k of ["pozadie", "obraz"]) if (scena.cover?.[k]) potrebne.add(scena.cover[k]);
+// "kresba:<id>" nie je súbor, kreslí ju knižnica remotion/src/kresba.
+const chybajuce = [...potrebne].filter(
+  (p) => typeof p === "string" && !p.startsWith("kresba:") && !fs.existsSync(path.join(remotionDir, "public", p)),
+);
 
 if (chybajuce.length > 0) {
   console.error(`${animatik ? "Animatik – nahradené zástupnými kartami" : "Chýbajúce súbory"} (cesty v public/, zdroj je ../assets alebo ../videa):`);

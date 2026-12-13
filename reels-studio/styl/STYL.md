@@ -15,7 +15,7 @@
 - Rozlíšenie 1080×1920, 30 fps
 - Bezpečná zóna: 150 px zhora, 170 px zdola (UI Instagramu), 60 px po stranách
 - Dĺžka reelu: 45–75 s (cieľ 60 s)
-- Dĺžka záberu: 2–5 s (AI klip max. 5 s, potom strih)
+- Dĺžka záberu: 2–5 s
 
 ## 3. Farby (tokeny)
 | Token | Hex | Použitie |
@@ -36,14 +36,15 @@ Text na tmavom pozadí je `bg-light`, na svetlom `ink`.
 - Textúra: matný papier a kartón, rovnaká hrúbka zrna na všetkých assetoch.
 - Tvary: ručne strihané, zaoblené, zjednodušené. Najviac 4–5 vrstiev papiera v jednom obraze; architektúra bez drobných ornamentov
   (stĺpy áno, rímsy a vyrezávania nie).
-- Postavy: papierové figúrky s jednoduchou tvárou (bodky alebo malé oči, jednoduché ústa). Komparz = siluety z krémového papiera bez tvárí.
 - **Nitky a vodiace kríže sa na postavy nedávajú.** Nikto „neťahá za nitky“ ľudí, inštitúcie ani skupiny.
-- Assety sa generujú **samostatne** (jedna postava / jeden objekt / jedno pozadie) na čistom pozadí, aby sa dali vrstviť a hýbať v Remotion.
-  Formát: PNG s priehľadným pozadím (papierová textúra sa vo vektore stráca); pozadia PNG 1080×1920 alebo väčšie.
-- Prompt štýlu pre Recraft (nemeniť, iba pripájať obsah scény):
-  `layered paper cut-out 2D illustration, simplified hand-cut rounded shapes, visible slightly rough paper edges, soft short drop shadow under each layer, light from above, matte paper and cardboard texture, maximum 5 paper layers, flat even lighting, warm theatre palette dark stage #2B2522, cream paper #F2E8D5, ink #1E1A17, mustard #E3A72F, sage #7E9A7A, brick red #B83A2E, no other colors`
-- Negatívny prompt:
-  `photorealistic, 3D render, photograph, depth of field, blur, bokeh, spotlight beams, glossy, gradients, neon, text, letters, numbers, watermark, logo, realistic faces, puppet strings, marionette strings, puppeteer hands, ornate details`
+- **Všetka grafika sa kreslí kódom** v knižnici `remotion/src/kresba/` (SVG v Remotion), nie v Recrafte ani v AI.
+  Papierový vzhľad dávajú spoločné filtre `papier` / `papier-jemny` (nerovný okraj + tieň) a zrno cez celý obraz.
+  Každý prvok je samostatný tvar, takže sa dá hýbať (chôdza, otáčanie, presun). V scéne sa kresba použije ako asset `kresba:<id>`.
+- Pozadia 1080×1920 majú podlahu / stôl na **y = 1300**; objekty stoja spodkom na tejto čiare.
+- Komparz: siluety z krémového papiera bez tvárí. Výraz sa dáva postojom (sklonená hlava, rozpažené ruky), nie tvárou.
+- Nová téma = nová kresba v knižnici, ktorá sa potom opakovane používa (vojak, kôň, boh, zviera…). Žiadna kresba nepridáva farbu mimo tokenov;
+  tmavší odtieň vzniká iba čiernym prekrytím (tieň).
+- Externé obrázky (Recraft a pod.) sa nepoužívajú; výnimku musí výslovne schváliť používateľ cez `/zmen-styl`.
 
 ## 5. Písmo
 | Úloha | Font | Veľkosť | Farba | Poloha |
@@ -60,13 +61,12 @@ Text v obraze leží vždy na krémovom papierovom štítku (bg-light) s tieňom
 ## 6. Kamera (pevný slovník – iné pohyby sa nepoužívajú)
 | Kód | Pohyb | Kde |
 | --- | --- | --- |
-| K1 | statický záber | Remotion / AI |
+| K1 | statický záber | Remotion |
 | K2 | pomalý push-in (zoom 100→110 %) | Remotion |
 | K3 | paralaxa do strany (3 vrstvy) | Remotion |
 | K4 | vertikálny pan (zhora nadol) | Remotion |
-| K5 | orbit okolo postavy | AI |
+| K5 | orbit okolo postavy | nepoužíva sa (vyžadoval AI klip) |
 | K6 | zoom-out na celok | Remotion |
-Rovnaký text kódu = rovnaký text v Higgsfield prompte.
 
 ## 7. Pohyb a prechody
 - Easing: `cubic-bezier(0.45, 0, 0.55, 1)` pre kameru; papierové prvky prichádzajú s malým prekmitom
@@ -101,3 +101,4 @@ Rovnaký text kódu = rovnaký text v Higgsfield prompte.
 - 13. 12. 2026 – zamknutie smeru C. Oproti návrhu: podpisový prechod je zákulisie s mechanikou javiska namiesto rúk ťahajúcich nitky;
   nitky na postavách zakázané; obmedzenie detailov a svetla; assety ako PNG s priehľadnosťou namiesto SVG.
 - 13. 12. 2026 – na žiadosť používateľa zrušená sprievodná postava Rozprávač; v obraze je iba téma reelu.
+- 13. 12. 2026 – na žiadosť používateľa „všetko kódom“: grafika sa kreslí v `remotion/src/kresba/`, bez Recraftu a AI klipov; K5 sa nepoužíva.

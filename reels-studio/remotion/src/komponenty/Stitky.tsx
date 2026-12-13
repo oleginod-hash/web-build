@@ -66,7 +66,11 @@ export const StitkySerieAZdroja: React.FC<{ seria: string; zdroj: string }> = ({
         fontWeight: pismo.seria.vaha,
         color: pismo.seria.farba,
         letterSpacing: 1,
-        textShadow: papier.tienTextu,
+        alignSelf: "flex-start",
+        background: farby.bgDark,
+        borderRadius: 10,
+        padding: "6px 16px",
+        boxShadow: papier.tienVrstvy,
       }}
     >
       {seria}

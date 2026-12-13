@@ -44,9 +44,10 @@ const Obsah: React.FC<{ text: TextVObraze; jazyk: Jazyk }> = ({ text, jazyk }) =
   return (
     <AbsoluteFill
       style={{
-        justifyContent: text.sablona === "nadpis" ? "flex-start" : "center",
+        // Kompozícia: text hore, obraz v strede (podlaha kresieb je na y = 1300), titulky dole.
+        justifyContent: "flex-start",
         alignItems: "center",
-        padding: `${hore + 110}px ${bok}px 0`,
+        padding: `${hore + (text.sablona === "nadpis" ? 110 : 330)}px ${bok}px 0`,
         opacity: zanik,
       }}
     >

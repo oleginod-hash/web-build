@@ -1,5 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig, type CalculateMetadataFunction } from "remotion";
+import { ID_KRESIEB } from "./kresba";
+import { PapierDefs, Zrno } from "./kresba/papier";
 import { Opona } from "./komponenty/Opona";
 import { Peciatka, Podtitulok, StitkySerieAZdroja } from "./komponenty/Stitky";
 import { Zaber } from "./komponenty/Zaber";
@@ -10,18 +12,19 @@ import { farby, format } from "./styl";
 export type ReelProps = Record<string, unknown> & { jazyk?: Jazyk };
 
 export const vypocitajMetadata: CalculateMetadataFunction<ReelProps> = ({ props }) => {
-  const scena = validujScenu(props);
+  const scena = validujScenu(props, ID_KRESIEB);
   return { durationInFrames: Math.max(1, Math.ceil(scena.trvanie * format.fps - 1e-6)) };
 };
 
 export const Reel: React.FC<ReelProps> = (props) => {
   const { fps } = useVideoConfig();
-  const scena = validujScenu(props);
+  const scena = validujScenu(props, ID_KRESIEB);
   const jazyk = scena.jazyk;
   const vo = scena.vo[jazyk];
 
   return (
     <AbsoluteFill style={{ backgroundColor: farby.bgDark }}>
+      <PapierDefs />
       {scena.zabery.map((z) => {
         const { od, trvanie } = intervalSnimok(z.zaciatok, z.koniec, fps);
         return (
@@ -30,6 +33,8 @@ export const Reel: React.FC<ReelProps> = (props) => {
           </Sequence>
         );
       })}
+
+      <Zrno />
 
       {scena.prechody.map((p, i) => {
         const { od, trvanie } = intervalSnimok(p.zaciatok, p.zaciatok + DLZKA_OPONY_S, fps);

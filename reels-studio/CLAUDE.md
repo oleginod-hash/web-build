@@ -22,11 +22,10 @@ používateľa. Nevymýšľa si. Štýl sa mení iba príkazom `/zmen-styl` na v
 
 - `prepisy/` – vstupné prepisy prednášok (needitovať)
 - `styl/STYL.md` – štýlová príručka (jediný zdroj pravdy o vizuáli)
-- `styl/referencie/` – referenčné obrázky štýlu (Recraft custom style)
-- `assets/postavy|pozadia|objekty` – schválené assety, opakovane používané
-- `assets/klipy/` – klipy vygenerované v Higgsfielde (vkladá používateľ)
+- `styl/referencie/` – referenčné obrázky štýlu (iba na porovnanie, nepoužívajú sa v reeloch)
+- `assets/zvuk/` – zvuky (napr. opona); grafika nie je v `assets/`, kreslí ju `remotion/src/kresba/`
 - `videa/<slug>/analyza.md` – zoznam reelov z jednej prednášky
-- `videa/<slug>/reel-NN/` – `scenar.md`, `zabery.md`, `prompty.md`, `scena.json`
+- `videa/<slug>/reel-NN/` – `scenar.md`, `zabery.md`, `kresby.md`, `scena.json`
 - `plan/kalendar.md` – plán zverejňovania
 - `remotion/` – Remotion projekt so šablónami (vznikne cez `/zacni`)
 
@@ -54,8 +53,6 @@ napálený v AI klipe.
 
 ## Nástroje
 
-- **Recraft** (custom style z `styl/referencie/`) – postavy, pozadia, kľúčové snímky, ideálne SVG.
-- **Remotion** – 70–80 % animácie: pohyb tvarov, paralaxa, mapy, grafy, text, titulky, prechody.
-- **Higgsfield** (Seedance / Kling, image-to-video) – iba zábery s organickým pohybom postavy.
-  Prvá snímka je vždy obrázok z Recraftu v zamknutom štýle.
+- **Kresby kódom** (`remotion/src/kresba/`) – všetka grafika: pozadia, ľudia, zvieratá, bohovia, predmety, mapy, grafy.
+- **Remotion** – celá animácia: pohyb kresieb, paralaxa, mapy, grafy, text, titulky, prechody.
 - **Voiceover** – podľa STYL.md (sekcia Zvuk).

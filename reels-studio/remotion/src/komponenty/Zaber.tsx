@@ -21,6 +21,7 @@ import {
   type Zaber as ZaberData,
 } from "../logika";
 import { farby, kamera, papier, pohyb } from "../styl";
+import { Kresba, idKresby } from "../kresba";
 import { TextovaVrstva } from "./TextovaVrstva";
 
 const transform = (t: Transformacia) => `translate(${t.posunX}px, ${t.posunY}px) scale(${t.mierka})`;
@@ -63,10 +64,13 @@ const Media: React.FC<{ asset: string; umiestnenie?: Umiestnenie; chyba: boolean
   nadpis,
   popis,
 }) => {
+  const kresba = idKresby(asset);
   if (umiestnenie) {
     return (
       <div style={stylUmiestnenia(umiestnenie)}>
-        {chyba ? (
+        {kresba ? (
+          <Kresba id={kresba} sirka={umiestnenie.sirka} />
+        ) : chyba ? (
           <Zastupny nadpis={nadpis} popis={popis} subor={asset} maly />
         ) : (
           <Img src={staticFile(asset)} style={{ width: "100%", filter: `drop-shadow(${papier.tienVrstvy})` }} />
@@ -74,6 +78,7 @@ const Media: React.FC<{ asset: string; umiestnenie?: Umiestnenie; chyba: boolean
       </div>
     );
   }
+  if (kresba) return <Kresba id={kresba} />;
   if (chyba) {
     return (
       <AbsoluteFill style={{ background: farby.bgDark, alignItems: "center", justifyContent: "center" }}>
@@ -102,7 +107,9 @@ const ObjektObsah: React.FC<{ objekt: ObjektData; chyba: boolean }> = ({ objekt,
         opacity: Math.min(1, nabeh * 1.5),
       }}
     >
-      {chyba ? (
+      {idKresby(objekt.asset) ? (
+        <Kresba id={idKresby(objekt.asset)!} sirka={objekt.sirka} />
+      ) : chyba ? (
         <Zastupny nadpis="objekt" subor={objekt.asset} maly />
       ) : (
         <Img src={staticFile(objekt.asset)} style={{ width: "100%", filter: `drop-shadow(${papier.tienVrstvy})` }} />

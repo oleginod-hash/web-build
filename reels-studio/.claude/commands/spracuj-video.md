@@ -6,6 +6,6 @@ Spracuj prepis prednášky na sériu reelov: $ARGUMENTS
    ktoré spracovať (predvolene všetky so skóre ≥ 15).
 4. Pre každý vybraný reel spusti agenta `scenarista` → `videa/<slug>/reel-NN/scenar.md`.
    Reely sú nezávislé, môžeš ich spúšťať paralelne.
-5. Pre každý reel spusti agenta `vizualny-straznik` v režime B → `zabery.md`, `prompty.md`, `scena.json`.
-6. Na konci vypíš súhrn: počet reelov, počet nových assetov na vygenerovanie v Recrafte, počet AI klipov
-   pre Higgsfield s odhadom kreditov a čo musí používateľ urobiť ručne.
+5. Pre každý reel spusti agenta `vizualny-straznik` v režime B → `zabery.md`, `kresby.md`, `scena.json`.
+6. Na konci vypíš súhrn: počet reelov, počet nových kresieb doplnených do knižnice a čo musí používateľ urobiť ručne
+   (voiceover).
