@@ -9,9 +9,7 @@
 - Jedna veta o pocite: „Pozrime sa do zákulisia – ako je táto scéna naozaj postavená.“
 - Stály motív / prostredie: malé papierové javisko s tehlovou oponou a horčicovým portálom. Každá téma je inscenácia na tomto javisku.
   „Pohľad prednášky“ = **zákulisie**: tá istá scéna zozadu, s lanami, kladkami, protizávažiami, rubom kulís a lepiacou páskou.
-- Sprievodná postava: **Rozprávač** – papierová figúrka, starší pán so strapatými bielymi vlasmi, okrúhle okuliare, šalviový šál,
-  hnedá tvídová vesta. Je to vymyslená postava kanála, **nie** prednášajúci; nikdy sa tak neoznačuje ani neopisuje.
-  Character sheet: `assets/postavy/rozpravac-*.png` (vytvorí používateľ v Recrafte).
+- Sprievodná postava: **žiadna**. V obraze je iba to, o čom sa hovorí (miesta, ľudia, zvieratá, bohovia, predmety, mapy, schémy).
 
 ## 2. Formát
 - Rozlíšenie 1080×1920, 30 fps
@@ -79,7 +77,7 @@ Rovnaký text kódu = rovnaký text v Higgsfield prompte.
 
 ## 8. Šablóny
 - **Cover:** pozadie javisko (bg-dark) s otvorenou oponou, hore štítok „<SÉRIA> · <N>. časť“ (accent-1), pod ním titulok
-  na krémovom štítku (max. 6 slov, Archivo Black), Rozprávač vpravo dole, vnútri bezpečnej zóny.
+  na krémovom štítku (max. 6 slov, Archivo Black), pod ním hlavný obraz témy reelu, vnútri bezpečnej zóny.
 - **Pečiatky:** TEÓRIA / PREDIKCIA / VÝKLAD (EN: THEORY / PREDICTION / INTERPRETATION), rovnaký tvar, farba stamp, mierne pootočené.
 - **Zdroj:** „Prof. Jiang Xueqin · Predictive History · <séria> #<n>“ (+ „· prednáška <dátum>“ pri geopolitike)
 - **Séria:** „<NÁZOV SÉRIE> · <N>. časť“ / „<SERIES> · Part <N>“
@@ -93,7 +91,7 @@ Rovnaký text kódu = rovnaký text v Higgsfield prompte.
 ## 10. Zakázané
 - Fotorealizmus, 3D render, fotografické svetlo, rozmazanie, iné písma a farby ako vyššie
 - Text napálený v AI klipe
-- Podobizne skutočných ľudí (prednášajúci sa nekreslí; Rozprávač nie je prednášajúci)
+- Podobizne skutočných ľudí (prednášajúci sa nekreslí)
 - Kopírovanie cudzích postáv a štýlov (Kurzgesagt je latka kvality, nie predloha)
 - Nitky, bábkari a ruky ťahajúce za nitky pri akýchkoľvek ľuďoch, inštitúciách alebo skupinách
 - Náboženské symboly, postavy alebo etnické znaky v scénach o peniazoch, bankách a moci
@@ -102,3 +100,4 @@ Rovnaký text kódu = rovnaký text v Higgsfield prompte.
 ## História zmien
 - 13. 12. 2026 – zamknutie smeru C. Oproti návrhu: podpisový prechod je zákulisie s mechanikou javiska namiesto rúk ťahajúcich nitky;
   nitky na postavách zakázané; obmedzenie detailov a svetla; assety ako PNG s priehľadnosťou namiesto SVG.
+- 13. 12. 2026 – na žiadosť používateľa zrušená sprievodná postava Rozprávač; v obraze je iba téma reelu.
