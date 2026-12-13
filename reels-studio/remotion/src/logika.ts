@@ -11,7 +11,11 @@ export type TypZaberu = "REMOTION" | "AI" | "STATIC";
 export type TypPeciatky = "TEORIA" | "PREDIKCIA" | "VYKLAD";
 export type SablonaTextu = "nadpis" | "text";
 
-export type Vrstva = { asset: string; hlbka: 0 | 1 | 2 }; // 0 = zadná, 2 = predná
+/** Stred (x, y) a šírka v px rámu 1080×1920. Bez umiestnenia vyplní obrázok celý rám. */
+export type Umiestnenie = { x: number; y: number; sirka: number };
+export type Vrstva = { asset: string; hlbka: 0 | 1 | 2; umiestnenie?: Umiestnenie }; // 0 = zadná, 2 = predná
+/** Papierový objekt alebo postava v zábere: príde s pruženým nábehom, voliteľne sa presunie do (doX, doY). Časy relatívne k záberu. */
+export type Objekt = Umiestnenie & { asset: string; doX?: number; doY?: number; zaciatok?: number; koniec?: number };
 export type TextVObraze = {
   sablona: SablonaTextu;
   text: DvojjazycnyText;
@@ -27,9 +31,14 @@ export type Zaber = {
   asset?: string;
   vrstvy?: Vrstva[];
   texty?: TextVObraze[];
+  objekty?: Objekt[];
+  popis?: string; // čo je v zábere; v animatiku sa ukáže namiesto chýbajúceho assetu
 };
 export type Titulok = { zaciatok: number; koniec: number; text: string };
 export type Peciatka = { typ: TypPeciatky; zaciatok: number; koniec: number };
+export type Prechod = { typ: "opona"; zaciatok: number; zvuk?: string }; // STYL.md §7, trvá 1 s
+export type Cover = { titulok: DvojjazycnyText; pozadie?: string; postava?: string };
+export const DLZKA_OPONY_S = 1;
 
 export type Scena = {
   verzia: 1;
@@ -41,6 +50,10 @@ export type Scena = {
   podtitulky: Record<Jazyk, Titulok[]>;
   vo: Partial<Record<Jazyk, string>>;
   zabery: Zaber[];
+  prechody: Prechod[];
+  cover?: Cover;
+  /** Doplní iba render skript: assety, ktoré ešte neexistujú; v animatiku sa nahradia popisom záberu. */
+  chybajuce: string[];
 };
 
 const VIDEO_PRIPONY = [".mp4", ".webm", ".mov"];
@@ -95,6 +108,13 @@ const overInterval = (
     return false;
   }
   return true;
+};
+
+const overUmiestnenie = (u: unknown, kde: string, chyby: string[]) => {
+  if (!jeObj(u)) return chyby.push(`${kde}: očakávam { x, y, sirka }`);
+  for (const k of ["x", "y"] as const)
+    if (!jeCislo(u[k]) || (u[k] as number) < -2000 || (u[k] as number) > 4000) chyby.push(`${kde}.${k}: číslo v px (-2000 až 4000)`);
+  if (!jeCislo(u.sirka) || (u.sirka as number) <= 0 || (u.sirka as number) > 4000) chyby.push(`${kde}.sirka: číslo v px (0 až 4000)`);
 };
 
 /** Overí surový JSON scény. Vráti scénu s doplnenými predvolenými hodnotami, alebo vyhodí chybu so všetkými nájdenými problémami. */
@@ -177,6 +197,7 @@ export const validujScenu = (vstup: unknown): Scena => {
       const okInterval = overInterval(z.zaciatok, z.koniec, max, k, chyby);
       if (!["REMOTION", "AI", "STATIC"].includes(z.typ as string))
         chyby.push(`${k}.typ: REMOTION / AI / STATIC`);
+      if (z.popis !== undefined && typeof z.popis !== "string") chyby.push(`${k}.popis: text`);
       if (!KODY_KAMERY.includes(z.kamera as KodKamery))
         chyby.push(`${k}.kamera: povolené sú iba K1–K6 (STYL.md §6)`);
 
@@ -193,6 +214,7 @@ export const validujScenu = (vstup: unknown): Scena => {
           if (hlbky.join(",") !== "0,1,2") chyby.push(`${k}.vrstvy: hĺbky musia byť 0, 1, 2`);
           z.vrstvy.forEach((v, vi) => {
             const ch = jeObj(v) ? chybaCesty(v.asset) : "musí byť objekt";
+            if (jeObj(v) && v.umiestnenie !== undefined) overUmiestnenie(v.umiestnenie, `${k}.vrstvy[${vi}].umiestnenie`, chyby);
             if (ch) chyby.push(`${k}.vrstvy[${vi}]: ${ch}`);
             else if (!jeObraz((v as Obj).asset as string))
               chyby.push(`${k}.vrstvy[${vi}]: vrstva musí byť obrázok/SVG`);
@@ -210,6 +232,26 @@ export const validujScenu = (vstup: unknown): Scena => {
         }
         if (z.vrstvy !== undefined) chyby.push(`${k}: vrstvy sú iba pre K3`);
       }
+
+      const objekty = z.objekty ?? [];
+      if (!Array.isArray(objekty)) chyby.push(`${k}.objekty: musí byť pole`);
+      else
+        objekty.forEach((o, oi) => {
+          const ko = `${k}.objekty[${oi}]`;
+          if (!jeObj(o)) return chyby.push(`${ko}: musí byť objekt`);
+          const ch = chybaCesty(o.asset);
+          if (ch) chyby.push(`${ko}.asset: ${ch}`);
+          else if (!jeObraz(o.asset as string)) chyby.push(`${ko}.asset: musí byť obrázok`);
+          overUmiestnenie(o, ko, chyby);
+          for (const kk of ["doX", "doY"] as const)
+            if (o[kk] !== undefined && !jeCislo(o[kk])) chyby.push(`${ko}.${kk}: číslo v px`);
+          if (okInterval && (o.zaciatok !== undefined || o.koniec !== undefined)) {
+            const dlzka = (z.koniec as number) - (z.zaciatok as number);
+            overInterval(o.zaciatok ?? 0, o.koniec ?? dlzka, dlzka, ko, chyby);
+          }
+        });
+      if (z.typ === "AI" && Array.isArray(objekty) && objekty.length > 0)
+        chyby.push(`${k}: AI záber nemá Remotion objekty (pohyb robí klip)`);
 
       const texty = z.texty ?? [];
       if (!Array.isArray(texty)) chyby.push(`${k}.texty: musí byť pole`);
@@ -236,6 +278,38 @@ export const validujScenu = (vstup: unknown): Scena => {
     }
   }
 
+  const prechody = s.prechody ?? [];
+  if (!Array.isArray(prechody)) chyby.push("prechody: musí byť pole");
+  else
+    prechody.forEach((p, i) => {
+      const kde = `prechody[${i}]`;
+      if (!jeObj(p)) return chyby.push(`${kde}: musí byť objekt`);
+      if (p.typ !== "opona") chyby.push(`${kde}.typ: povolený je iba "opona" (STYL.md §7)`);
+      overInterval(p.zaciatok, (p.zaciatok as number) + DLZKA_OPONY_S, max, kde, chyby);
+      if (p.zvuk !== undefined) {
+        const ch = chybaCesty(p.zvuk);
+        if (ch) chyby.push(`${kde}.zvuk: ${ch}`);
+        else if (!jeAudio(p.zvuk as string)) chyby.push(`${kde}.zvuk: očakávam ${AUDIO_PRIPONY.join("/")}`);
+      }
+    });
+
+  const cover = s.cover;
+  if (cover !== undefined) {
+    if (!jeObj(cover)) chyby.push("cover: musí byť objekt");
+    else {
+      overDvojjazycny(cover.titulok, "cover.titulok", chyby);
+      for (const k of ["pozadie", "postava"] as const) {
+        if (cover[k] === undefined) continue;
+        const ch = chybaCesty(cover[k]);
+        if (ch) chyby.push(`cover.${k}: ${ch}`);
+        else if (!jeObraz(cover[k] as string)) chyby.push(`cover.${k}: musí byť obrázok`);
+      }
+    }
+  }
+
+  const chybajuce = s.chybajuce ?? [];
+  if (!Array.isArray(chybajuce) || !chybajuce.every(jeText)) chyby.push("chybajuce: pole ciest");
+
   if (chyby.length > 0) throw new Error(`scena.json je neplatná:\n- ${chyby.join("\n- ")}`);
 
   return {
@@ -251,6 +325,9 @@ export const validujScenu = (vstup: unknown): Scena => {
     },
     vo: vo as Scena["vo"],
     zabery: s.zabery as Zaber[],
+    prechody: prechody as Prechod[],
+    cover: cover as Cover | undefined,
+    chybajuce: chybajuce as string[],
   };
 };
 

@@ -1,15 +1,40 @@
 import React from "react";
-import { AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { intervalSnimok, type Jazyk, type TextVObraze } from "../logika";
-import { format, pismo, pohyb } from "../styl";
+import { format, papier, pismo, pohyb } from "../styl";
+
+/** Text na krémovom papierovom štítku (STYL.md §5): nikdy nie priamo na obraze. */
+export const PapierovyStitok: React.FC<{
+  text: string;
+  styl: { rodina: string; velkost: number; vaha: number; farba: string };
+}> = ({ text, styl }) => (
+  <div
+    style={{
+      background: papier.stitok.farba,
+      borderRadius: papier.stitok.polomer,
+      padding: papier.stitok.odsadenie,
+      boxShadow: papier.tienVrstvy,
+      fontFamily: styl.rodina,
+      fontSize: styl.velkost,
+      fontWeight: styl.vaha,
+      color: styl.farba,
+      textAlign: "center",
+      lineHeight: 1.08,
+      maxWidth: format.sirka - 2 * format.bezpecnaZona.bok,
+    }}
+  >
+    {text}
+  </div>
+);
 
 const Obsah: React.FC<{ text: TextVObraze; jazyk: Jazyk }> = ({ text, jazyk }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, fps } = useVideoConfig();
   const n = Math.min(pohyb.nabehTextu, Math.floor(durationInFrames / 2));
-  const opacity =
+  const nabeh = spring({ frame, fps, config: pohyb.spring });
+  const zanik =
     n > 0
-      ? interpolate(frame, [0, n, durationInFrames - n, durationInFrames], [0, 1, 1, 0], {
+      ? interpolate(frame, [durationInFrames - n, durationInFrames], [1, 0], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         })
@@ -21,27 +46,18 @@ const Obsah: React.FC<{ text: TextVObraze; jazyk: Jazyk }> = ({ text, jazyk }) =
       style={{
         justifyContent: text.sablona === "nadpis" ? "flex-start" : "center",
         alignItems: "center",
-        padding: `${hore + 120}px ${bok}px 0`,
-        opacity,
+        padding: `${hore + 110}px ${bok}px 0`,
+        opacity: zanik,
       }}
     >
-      <div
-        style={{
-          fontFamily: s.rodina,
-          fontSize: s.velkost,
-          fontWeight: s.vaha,
-          color: s.farba,
-          textAlign: "center",
-          lineHeight: 1.1,
-        }}
-      >
-        {text.text[jazyk]}
+      <div style={{ transform: `translateY(${(1 - nabeh) * 40}px) scale(${0.9 + 0.1 * nabeh})`, opacity: Math.min(1, nabeh * 1.5) }}>
+        <PapierovyStitok text={text.text[jazyk]} styl={s} />
       </div>
     </AbsoluteFill>
   );
 };
 
-/** Text v obraze (STYL.md §5). Časy sú relatívne k záberu; bez nich platí celý záber. */
+/** Text v obraze. Časy sú relatívne k záberu; bez nich platí celý záber. */
 export const TextovaVrstva: React.FC<{ text: TextVObraze; jazyk: Jazyk }> = ({ text, jazyk }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const zaciatok = text.zaciatok ?? 0;

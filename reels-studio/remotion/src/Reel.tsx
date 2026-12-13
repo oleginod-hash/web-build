@@ -1,8 +1,9 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig, type CalculateMetadataFunction } from "remotion";
+import { Opona } from "./komponenty/Opona";
 import { Peciatka, Podtitulok, StitkySerieAZdroja } from "./komponenty/Stitky";
 import { Zaber } from "./komponenty/Zaber";
-import { intervalSnimok, textSerie, textZdroja, validujScenu, type Jazyk } from "./logika";
+import { DLZKA_OPONY_S, intervalSnimok, textSerie, textZdroja, validujScenu, type Jazyk } from "./logika";
 import { farby, format } from "./styl";
 
 // Props = obsah scena.json (+ voliteľne jazyk). Validuje sa v calculateMetadata aj pri vykreslení.
@@ -25,7 +26,17 @@ export const Reel: React.FC<ReelProps> = (props) => {
         const { od, trvanie } = intervalSnimok(z.zaciatok, z.koniec, fps);
         return (
           <Sequence key={z.id} from={od} durationInFrames={trvanie} name={`${z.id} ${z.kamera}`}>
-            <Zaber zaber={z} jazyk={jazyk} />
+            <Zaber zaber={z} jazyk={jazyk} chybajuce={scena.chybajuce} />
+          </Sequence>
+        );
+      })}
+
+      {scena.prechody.map((p, i) => {
+        const { od, trvanie } = intervalSnimok(p.zaciatok, p.zaciatok + DLZKA_OPONY_S, fps);
+        return (
+          <Sequence key={`o${i}`} from={od} durationInFrames={trvanie} name="opona">
+            <Opona />
+            {p.zvuk && !scena.chybajuce.includes(p.zvuk) ? <Audio src={staticFile(p.zvuk)} /> : null}
           </Sequence>
         );
       })}
@@ -50,7 +61,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
         );
       })}
 
-      {vo ? <Audio src={staticFile(vo)} /> : null}
+      {vo && !scena.chybajuce.includes(vo) ? <Audio src={staticFile(vo)} /> : null}
     </AbsoluteFill>
   );
 };

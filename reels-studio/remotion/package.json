@@ -1,7 +1,7 @@
 {
   "name": "reels-studio-remotion",
   "version": "1.0.0",
-  "description": "\u0160abl\u00f3ny reelov pre Reels Studio",
+  "description": "Šablóny reelov pre Reels Studio",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -10,6 +10,7 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.549"

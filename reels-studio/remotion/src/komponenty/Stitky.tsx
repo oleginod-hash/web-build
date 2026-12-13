@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { rozdelTitulok, textPeciatky, type Jazyk, type TypPeciatky } from "../logika";
-import { farby, format, pismo } from "../styl";
+import { farby, format, papier, pismo } from "../styl";
 
 const { hore, dole, bok } = format.bezpecnaZona;
 
@@ -16,6 +16,7 @@ export const Podtitulok: React.FC<{ text: string }> = ({ text }) => (
         color: pismo.podtitulky.farba,
         textAlign: "center",
         lineHeight: 1.15,
+        textShadow: papier.tienTextu,
       }}
     >
       {rozdelTitulok(text).map((c, i) => (
@@ -41,6 +42,7 @@ export const Peciatka: React.FC<{ typ: TypPeciatky; jazyk: Jazyk }> = ({ typ, ja
           fontWeight: pismo.peciatka.vaha,
           color: farby.stamp,
           border: `6px solid ${farby.stamp}`,
+          background: farby.bgLight,
           borderRadius: 10,
           padding: "6px 18px",
           letterSpacing: 2,
@@ -64,6 +66,7 @@ export const StitkySerieAZdroja: React.FC<{ seria: string; zdroj: string }> = ({
         fontWeight: pismo.seria.vaha,
         color: pismo.seria.farba,
         letterSpacing: 1,
+        textShadow: papier.tienTextu,
       }}
     >
       {seria}
@@ -76,6 +79,7 @@ export const StitkySerieAZdroja: React.FC<{ seria: string; zdroj: string }> = ({
         color: pismo.zdroj.farba,
         opacity: 0.85,
         textAlign: "center",
+        textShadow: papier.tienTextu,
       }}
     >
       {zdroj}

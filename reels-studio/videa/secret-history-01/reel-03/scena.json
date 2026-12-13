@@ -1,0 +1,1073 @@
+{
+ "verzia": 1,
+ "jazyk": "sk",
+ "trvanie": 60,
+ "seria": {
+  "nazov": {
+   "sk": "Tajné dejiny peňazí",
+   "en": "Secret History of Money"
+  },
+  "diel": 1
+ },
+ "zdroj": {},
+ "peciatky": [
+  {
+   "typ": "TEORIA",
+   "zaciatok": 15,
+   "koniec": 48
+  }
+ ],
+ "podtitulky": {
+  "sk": [
+   {
+    "zaciatok": 0,
+    "koniec": 1.17,
+    "text": "Banka požičala všetky"
+   },
+   {
+    "zaciatok": 1.17,
+    "koniec": 2.0,
+    "text": "tvoje peniaze."
+   },
+   {
+    "zaciatok": 2.0,
+    "koniec": 3,
+    "text": "Koľko jej *zostalo?*"
+   },
+   {
+    "zaciatok": 3,
+    "koniec": 4.03,
+    "text": "Vložíte do banky"
+   },
+   {
+    "zaciatok": 4.03,
+    "koniec": 4.93,
+    "text": "*päť miliónov.*"
+   },
+   {
+    "zaciatok": 4.93,
+    "koniec": 6.27,
+    "text": "*Desať percent* zostane"
+   },
+   {
+    "zaciatok": 6.27,
+    "koniec": 7.11,
+    "text": "ako rezerva."
+   },
+   {
+    "zaciatok": 7.11,
+    "koniec": 7.81,
+    "text": "Štyri a pol"
+   },
+   {
+    "zaciatok": 7.81,
+    "koniec": 9.16,
+    "text": "milióna banka požičia"
+   },
+   {
+    "zaciatok": 9.16,
+    "koniec": 10.19,
+    "text": "na reštauráciu."
+   },
+   {
+    "zaciatok": 10.19,
+    "koniec": 11.22,
+    "text": "Učebnica povie:"
+   },
+   {
+    "zaciatok": 11.22,
+    "koniec": 12.5,
+    "text": "zostalo pol *milióna.*"
+   },
+   {
+    "zaciatok": 12.5,
+    "koniec": 13.78,
+    "text": "Profesor Jiang tvrdí,"
+   },
+   {
+    "zaciatok": 13.78,
+    "koniec": 14.27,
+    "text": "že je to"
+   },
+   {
+    "zaciatok": 14.27,
+    "koniec": 15,
+    "text": "úplne *inak.*"
+   },
+   {
+    "zaciatok": 15,
+    "koniec": 16.53,
+    "text": "Podľa prednášky má"
+   },
+   {
+    "zaciatok": 16.53,
+    "koniec": 17.98,
+    "text": "banka teraz *deväť*"
+   },
+   {
+    "zaciatok": 17.98,
+    "koniec": 19.18,
+    "text": "a pol *milióna.*"
+   },
+   {
+    "zaciatok": 19.18,
+    "koniec": 21.22,
+    "text": "Vaše vklady stále platia."
+   },
+   {
+    "zaciatok": 21.22,
+    "koniec": 21.82,
+    "text": "A k nim"
+   },
+   {
+    "zaciatok": 21.82,
+    "koniec": 23.7,
+    "text": "pribudla nová pôžička,"
+   },
+   {
+    "zaciatok": 23.7,
+    "koniec": 26,
+    "text": "ktorá predtým *neexistovala.*"
+   },
+   {
+    "zaciatok": 26,
+    "koniec": 27.35,
+    "text": "Dôkaz vidí v *Číne.*"
+   },
+   {
+    "zaciatok": 27.35,
+    "koniec": 29.01,
+    "text": "Za posledných dvadsať"
+   },
+   {
+    "zaciatok": 29.01,
+    "koniec": 30.19,
+    "text": "rokov sa čínske"
+   },
+   {
+    "zaciatok": 30.19,
+    "koniec": 31.94,
+    "text": "banky stali *najväčšími*"
+   },
+   {
+    "zaciatok": 31.94,
+    "koniec": 32.73,
+    "text": "na svete."
+   },
+   {
+    "zaciatok": 32.73,
+    "koniec": 33.76,
+    "text": "Nie preto, že"
+   },
+   {
+    "zaciatok": 33.76,
+    "koniec": 34.86,
+    "text": "by ľudia zrazu"
+   },
+   {
+    "zaciatok": 34.86,
+    "koniec": 37,
+    "text": "zbohatli a priniesli úspory."
+   },
+   {
+    "zaciatok": 37,
+    "koniec": 38.59,
+    "text": "S podporou vlády"
+   },
+   {
+    "zaciatok": 38.59,
+    "koniec": 41.06,
+    "text": "požičiavali firmám, štátu"
+   },
+   {
+    "zaciatok": 41.06,
+    "koniec": 42.05,
+    "text": "aj ľuďom."
+   },
+   {
+    "zaciatok": 42.05,
+    "koniec": 43.54,
+    "text": "Na mrakodrapy a"
+   },
+   {
+    "zaciatok": 43.54,
+    "koniec": 44.53,
+    "text": "na cesty."
+   },
+   {
+    "zaciatok": 44.53,
+    "koniec": 46.32,
+    "text": "Peniaze podľa neho"
+   },
+   {
+    "zaciatok": 46.32,
+    "koniec": 48,
+    "text": "vznikli z *ničoho.*"
+   },
+   {
+    "zaciatok": 48,
+    "koniec": 49.2,
+    "text": "Ak banky vedia"
+   },
+   {
+    "zaciatok": 49.2,
+    "koniec": 50.56,
+    "text": "tvoriť peniaze z"
+   },
+   {
+    "zaciatok": 50.56,
+    "koniec": 51.93,
+    "text": "ničoho, prečo je"
+   },
+   {
+    "zaciatok": 51.93,
+    "koniec": 53.38,
+    "text": "na svete *chudoba?*"
+   },
+   {
+    "zaciatok": 53.38,
+    "koniec": 55,
+    "text": "Napíš, čo si myslíš."
+   },
+   {
+    "zaciatok": 55,
+    "koniec": 55.97,
+    "text": "Tak ešte raz:"
+   },
+   {
+    "zaciatok": 55.97,
+    "koniec": 57.54,
+    "text": "banka požičala všetky"
+   },
+   {
+    "zaciatok": 57.54,
+    "koniec": 58.66,
+    "text": "tvoje peniaze."
+   },
+   {
+    "zaciatok": 58.66,
+    "koniec": 60,
+    "text": "Koľko jej *zostalo?*"
+   }
+  ],
+  "en": [
+   {
+    "zaciatok": 0,
+    "koniec": 0.76,
+    "text": "The bank lent"
+   },
+   {
+    "zaciatok": 0.76,
+    "koniec": 1.82,
+    "text": "out all your money."
+   },
+   {
+    "zaciatok": 1.82,
+    "koniec": 2.47,
+    "text": "So how much"
+   },
+   {
+    "zaciatok": 2.47,
+    "koniec": 3,
+    "text": "is *left?*"
+   },
+   {
+    "zaciatok": 3,
+    "koniec": 4.61,
+    "text": "You deposit *five million.*"
+   },
+   {
+    "zaciatok": 4.61,
+    "koniec": 5.74,
+    "text": "*Ten percent* stays"
+   },
+   {
+    "zaciatok": 5.74,
+    "koniec": 6.61,
+    "text": "as a reserve."
+   },
+   {
+    "zaciatok": 6.61,
+    "koniec": 7.55,
+    "text": "The bank lends"
+   },
+   {
+    "zaciatok": 7.55,
+    "koniec": 8.22,
+    "text": "four and a"
+   },
+   {
+    "zaciatok": 8.22,
+    "koniec": 9.22,
+    "text": "half million to"
+   },
+   {
+    "zaciatok": 9.22,
+    "koniec": 10.16,
+    "text": "a restaurant."
+   },
+   {
+    "zaciatok": 10.16,
+    "koniec": 11.36,
+    "text": "Textbooks say half"
+   },
+   {
+    "zaciatok": 11.36,
+    "koniec": 12.5,
+    "text": "a million is left."
+   },
+   {
+    "zaciatok": 12.5,
+    "koniec": 13.48,
+    "text": "Professor Jiang says"
+   },
+   {
+    "zaciatok": 13.48,
+    "koniec": 15,
+    "text": "it works completely *differently.*"
+   },
+   {
+    "zaciatok": 15,
+    "koniec": 16.47,
+    "text": "According to the"
+   },
+   {
+    "zaciatok": 16.47,
+    "koniec": 18.02,
+    "text": "lecture, the bank"
+   },
+   {
+    "zaciatok": 18.02,
+    "koniec": 19.12,
+    "text": "now has *nine*"
+   },
+   {
+    "zaciatok": 19.12,
+    "koniec": 20.77,
+    "text": "and a half *million.*"
+   },
+   {
+    "zaciatok": 20.77,
+    "koniec": 23.07,
+    "text": "Your deposits still count."
+   },
+   {
+    "zaciatok": 23.07,
+    "koniec": 24.07,
+    "text": "And the new"
+   },
+   {
+    "zaciatok": 24.07,
+    "koniec": 25.27,
+    "text": "loan is added"
+   },
+   {
+    "zaciatok": 25.27,
+    "koniec": 26,
+    "text": "on *top.*"
+   },
+   {
+    "zaciatok": 26,
+    "koniec": 27.72,
+    "text": "He points to *China.*"
+   },
+   {
+    "zaciatok": 27.72,
+    "koniec": 29.25,
+    "text": "In twenty years,"
+   },
+   {
+    "zaciatok": 29.25,
+    "koniec": 31.17,
+    "text": "Chinese banks became"
+   },
+   {
+    "zaciatok": 31.17,
+    "koniec": 32.5,
+    "text": "the *biggest* in"
+   },
+   {
+    "zaciatok": 32.5,
+    "koniec": 33.56,
+    "text": "the world."
+   },
+   {
+    "zaciatok": 33.56,
+    "koniec": 35.28,
+    "text": "Not because people"
+   },
+   {
+    "zaciatok": 35.28,
+    "koniec": 37,
+    "text": "suddenly got rich."
+   },
+   {
+    "zaciatok": 37,
+    "koniec": 38.12,
+    "text": "Backed by the"
+   },
+   {
+    "zaciatok": 38.12,
+    "koniec": 39.92,
+    "text": "government, they lent"
+   },
+   {
+    "zaciatok": 39.92,
+    "koniec": 41.3,
+    "text": "to companies and"
+   },
+   {
+    "zaciatok": 41.3,
+    "koniec": 42.5,
+    "text": "the state, for"
+   },
+   {
+    "zaciatok": 42.5,
+    "koniec": 44.39,
+    "text": "skyscrapers and roads."
+   },
+   {
+    "zaciatok": 44.39,
+    "koniec": 45.68,
+    "text": "Money, he says,"
+   },
+   {
+    "zaciatok": 45.68,
+    "koniec": 46.97,
+    "text": "was created out"
+   },
+   {
+    "zaciatok": 46.97,
+    "koniec": 48,
+    "text": "of *nothing.*"
+   },
+   {
+    "zaciatok": 48,
+    "koniec": 49.01,
+    "text": "If banks can"
+   },
+   {
+    "zaciatok": 49.01,
+    "koniec": 50.36,
+    "text": "create money out"
+   },
+   {
+    "zaciatok": 50.36,
+    "koniec": 51.63,
+    "text": "of nothing, why"
+   },
+   {
+    "zaciatok": 51.63,
+    "koniec": 53.06,
+    "text": "is there *poverty?*"
+   },
+   {
+    "zaciatok": 53.06,
+    "koniec": 54.07,
+    "text": "Tell me what"
+   },
+   {
+    "zaciatok": 54.07,
+    "koniec": 55,
+    "text": "you think."
+   },
+   {
+    "zaciatok": 55,
+    "koniec": 56.33,
+    "text": "So, one more time:"
+   },
+   {
+    "zaciatok": 56.33,
+    "koniec": 57.34,
+    "text": "the bank lent"
+   },
+   {
+    "zaciatok": 57.34,
+    "koniec": 58.75,
+    "text": "out all your money."
+   },
+   {
+    "zaciatok": 58.75,
+    "koniec": 60,
+    "text": "How much is *left?*"
+   }
+  ]
+ },
+ "vo": {
+  "sk": "videa/secret-history-01/reel-03/vo-sk.mp3",
+  "en": "videa/secret-history-01/reel-03/vo-en.mp3"
+ },
+ "prechody": [
+  {
+   "typ": "opona",
+   "zaciatok": 14.1,
+   "zvuk": "assets/zvuk/opona.mp3"
+  }
+ ],
+ "cover": {
+  "titulok": {
+   "sk": "Koľko peňazí zostalo v banke?",
+   "en": "How much is left in the bank?"
+  },
+  "pozadie": "assets/pozadia/javisko-otvorene.png",
+  "postava": "assets/postavy/rozpravac-ukazuje.png"
+ },
+ "zabery": [
+  {
+   "id": "R03-S1-Z1",
+   "zaciatok": 0,
+   "koniec": 3,
+   "typ": "AI",
+   "kamera": "K1",
+   "asset": "assets/klipy/R03-S1-Z1.mp4",
+   "popis": "Rozprávač na javisku pokrčí plecami a rozhodí rukami: otázka",
+   "texty": [
+    {
+     "sablona": "nadpis",
+     "text": {
+      "sk": "Banka požičala všetko. Koľko jej zostalo?",
+      "en": "The bank lent it all. What's left?"
+     },
+     "zaciatok": 0.2
+    }
+   ]
+  },
+  {
+   "id": "R03-S2-Z1",
+   "zaciatok": 3,
+   "koniec": 6,
+   "typ": "REMOTION",
+   "kamera": "K2",
+   "asset": "assets/pozadia/trezor.png",
+   "popis": "Trezor banky; vkladatelia prinesú tri kôpky peňazí",
+   "objekty": [
+    {
+     "asset": "assets/postavy/komparz-vkladatelia.png",
+     "x": 300,
+     "y": 1250,
+     "sirka": 480
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 620,
+     "y": 1180,
+     "sirka": 200,
+     "zaciatok": 0.4
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 760,
+     "y": 1180,
+     "sirka": 200,
+     "zaciatok": 0.7
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 690,
+     "y": 1060,
+     "sirka": 200,
+     "zaciatok": 1.0
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "vklad 5 mil. $",
+      "en": "deposit $5M"
+     },
+     "zaciatok": 0.6
+    }
+   ]
+  },
+  {
+   "id": "R03-S2-Z2",
+   "zaciatok": 6,
+   "koniec": 9,
+   "typ": "REMOTION",
+   "kamera": "K3",
+   "popis": "Kôpka peňazí odíde z trezoru do reštaurácie, malá rezerva zostane",
+   "vrstvy": [
+    {
+     "asset": "assets/pozadia/trezor.png",
+     "hlbka": 0
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "hlbka": 1,
+     "umiestnenie": {
+      "x": 260,
+      "y": 1150,
+      "sirka": 160
+     }
+    },
+    {
+     "asset": "assets/objekty/restauracia.png",
+     "hlbka": 2,
+     "umiestnenie": {
+      "x": 800,
+      "y": 1100,
+      "sirka": 420
+     }
+    }
+   ],
+   "objekty": [
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 330,
+     "y": 1180,
+     "sirka": 220,
+     "doX": 780,
+     "doY": 1250,
+     "zaciatok": 0.3
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "rezerva 10 % · pôžička 4,5 mil. $",
+      "en": "10% reserve · $4.5M loan"
+     },
+     "zaciatok": 0.4
+    }
+   ]
+  },
+  {
+   "id": "R03-S2-Z3",
+   "zaciatok": 9,
+   "koniec": 12.5,
+   "typ": "REMOTION",
+   "kamera": "K2",
+   "asset": "assets/pozadia/trezor.png",
+   "popis": "Učebnica sa otvorí v prázdnom trezore, zostala iba malá kôpka",
+   "objekty": [
+    {
+     "asset": "assets/objekty/ucebnica.png",
+     "x": 540,
+     "y": 1150,
+     "sirka": 520
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 820,
+     "y": 1300,
+     "sirka": 150,
+     "zaciatok": 0.6
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "učebnica: zostalo 0,5 mil. $",
+      "en": "textbook: $0.5M left"
+     },
+     "zaciatok": 1.4
+    }
+   ]
+  },
+  {
+   "id": "R03-S3-Z1",
+   "zaciatok": 12.5,
+   "koniec": 14.5,
+   "typ": "REMOTION",
+   "kamera": "K1",
+   "asset": "assets/pozadia/javisko-otvorene.png",
+   "popis": "Rozprávač ukazuje na oponu, ktorá sa začne zaťahovať",
+   "objekty": [
+    {
+     "asset": "assets/postavy/rozpravac-ukazuje.png",
+     "x": 330,
+     "y": 1200,
+     "sirka": 520
+    }
+   ]
+  },
+  {
+   "id": "R03-S4-Z1",
+   "zaciatok": 14.5,
+   "koniec": 19,
+   "typ": "REMOTION",
+   "kamera": "K2",
+   "asset": "assets/pozadia/zakulisie.png",
+   "popis": "Zákulisie trezoru: vklady stoja na mieste a pribudne nová kôpka",
+   "objekty": [
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 360,
+     "y": 1180,
+     "sirka": 220
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 500,
+     "y": 1180,
+     "sirka": 220
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 720,
+     "y": 1180,
+     "sirka": 220,
+     "zaciatok": 1.8
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "podľa prednášky: 9,5 mil. $",
+      "en": "per the lecture: $9.5M"
+     },
+     "zaciatok": 1.0
+    }
+   ]
+  },
+  {
+   "id": "R03-S4-Z2",
+   "zaciatok": 19,
+   "koniec": 23,
+   "typ": "REMOTION",
+   "kamera": "K3",
+   "popis": "Vľavo pôvodné vklady, vpravo nová pôžička; obe platia naraz",
+   "vrstvy": [
+    {
+     "asset": "assets/pozadia/zakulisie.png",
+     "hlbka": 0
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "hlbka": 1,
+     "umiestnenie": {
+      "x": 330,
+      "y": 1150,
+      "sirka": 280
+     }
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "hlbka": 2,
+     "umiestnenie": {
+      "x": 760,
+      "y": 1200,
+      "sirka": 260
+     }
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "5 + 4,5 = 9,5 mil. $",
+      "en": "5 + 4.5 = $9.5M"
+     },
+     "zaciatok": 0.5
+    }
+   ]
+  },
+  {
+   "id": "R03-S4-Z3",
+   "zaciatok": 23,
+   "koniec": 26,
+   "typ": "REMOTION",
+   "kamera": "K2",
+   "asset": "assets/pozadia/zakulisie.png",
+   "popis": "Rozprávač prekvapene ukazuje na novú kôpku",
+   "objekty": [
+    {
+     "asset": "assets/postavy/rozpravac-prekvapeny.png",
+     "x": 330,
+     "y": 1200,
+     "sirka": 500
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 760,
+     "y": 1200,
+     "sirka": 240
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "nová pôžička navyše",
+      "en": "a brand-new loan on top"
+     },
+     "zaciatok": 0.3
+    }
+   ]
+  },
+  {
+   "id": "R03-S5-Z1",
+   "zaciatok": 26,
+   "koniec": 30,
+   "typ": "REMOTION",
+   "kamera": "K4",
+   "asset": "assets/pozadia/mesto-vystavba.png",
+   "popis": "Papierové mesto vo výstavbe, kamera ide zhora nadol",
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "Čína · posledných 20 rokov",
+      "en": "China · the last 20 years"
+     },
+     "zaciatok": 0.4
+    }
+   ]
+  },
+  {
+   "id": "R03-S5-Z2",
+   "zaciatok": 30,
+   "koniec": 34,
+   "typ": "REMOTION",
+   "kamera": "K2",
+   "asset": "assets/pozadia/javisko-otvorene.png",
+   "popis": "Na javisku vyrastú tri fasády bánk, každá väčšia",
+   "objekty": [
+    {
+     "asset": "assets/objekty/banka-fasada.png",
+     "x": 270,
+     "y": 1180,
+     "sirka": 300
+    },
+    {
+     "asset": "assets/objekty/banka-fasada.png",
+     "x": 560,
+     "y": 1120,
+     "sirka": 380,
+     "zaciatok": 0.5
+    },
+    {
+     "asset": "assets/objekty/banka-fasada.png",
+     "x": 830,
+     "y": 1060,
+     "sirka": 460,
+     "zaciatok": 1.0
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "najväčšie banky sveta",
+      "en": "the world's biggest banks"
+     },
+     "zaciatok": 1.2
+    }
+   ]
+  },
+  {
+   "id": "R03-S5-Z3",
+   "zaciatok": 34,
+   "koniec": 37,
+   "typ": "REMOTION",
+   "kamera": "K1",
+   "asset": "assets/pozadia/javisko-otvorene.png",
+   "popis": "Vkladatelia s prázdnymi rukami; úspory nepribudli",
+   "objekty": [
+    {
+     "asset": "assets/postavy/komparz-vkladatelia.png",
+     "x": 540,
+     "y": 1230,
+     "sirka": 640
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "nie z úspor ľudí",
+      "en": "not from people's savings"
+     },
+     "zaciatok": 0.3
+    }
+   ]
+  },
+  {
+   "id": "R03-S6-Z1",
+   "zaciatok": 37,
+   "koniec": 41,
+   "typ": "REMOTION",
+   "kamera": "K3",
+   "popis": "Mesto, mrakodrap a žeriav v troch vrstvách paralaxy",
+   "vrstvy": [
+    {
+     "asset": "assets/pozadia/mesto-vystavba.png",
+     "hlbka": 0
+    },
+    {
+     "asset": "assets/objekty/mrakodrap.png",
+     "hlbka": 1,
+     "umiestnenie": {
+      "x": 360,
+      "y": 980,
+      "sirka": 360
+     }
+    },
+    {
+     "asset": "assets/objekty/zeriav.png",
+     "hlbka": 2,
+     "umiestnenie": {
+      "x": 780,
+      "y": 1000,
+      "sirka": 460
+     }
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "úvery na mrakodrapy a cesty",
+      "en": "loans for skyscrapers and roads"
+     },
+     "zaciatok": 0.4
+    }
+   ]
+  },
+  {
+   "id": "R03-S6-Z2",
+   "zaciatok": 41,
+   "koniec": 44.5,
+   "typ": "REMOTION",
+   "kamera": "K2",
+   "asset": "assets/pozadia/zakulisie.png",
+   "popis": "V zákulisí sa kôpky peňazí objavujú jedna po druhej z ničoho",
+   "objekty": [
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 300,
+     "y": 1200,
+     "sirka": 200,
+     "zaciatok": 0.3
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 540,
+     "y": 1200,
+     "sirka": 200,
+     "zaciatok": 0.9
+    },
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 780,
+     "y": 1200,
+     "sirka": 200,
+     "zaciatok": 1.5
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "peniaze z ničoho",
+      "en": "money out of nothing"
+     },
+     "zaciatok": 1.8
+    }
+   ]
+  },
+  {
+   "id": "R03-S6-Z3",
+   "zaciatok": 44.5,
+   "koniec": 48,
+   "typ": "REMOTION",
+   "kamera": "K6",
+   "asset": "assets/pozadia/zakulisie.png",
+   "popis": "Zoom-out na celé zákulisie s Rozprávačom",
+   "objekty": [
+    {
+     "asset": "assets/postavy/rozpravac-zamysleny.png",
+     "x": 760,
+     "y": 1220,
+     "sirka": 460
+    }
+   ]
+  },
+  {
+   "id": "R03-S7-Z1",
+   "zaciatok": 48,
+   "koniec": 53,
+   "typ": "AI",
+   "kamera": "K5",
+   "asset": "assets/klipy/R03-S7-Z1.mp4",
+   "popis": "Orbit okolo zamysleného Rozprávača na javisku",
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "Prečo je potom chudoba?",
+      "en": "Then why is there poverty?"
+     },
+     "zaciatok": 0.8
+    }
+   ]
+  },
+  {
+   "id": "R03-S7-Z2",
+   "zaciatok": 53,
+   "koniec": 55,
+   "typ": "REMOTION",
+   "kamera": "K1",
+   "asset": "assets/pozadia/javisko-otvorene.png",
+   "popis": "Prázdne javisko, výzva na komentár",
+   "texty": [
+    {
+     "sablona": "text",
+     "text": {
+      "sk": "Napíš do komentárov",
+      "en": "Tell me in the comments"
+     },
+     "zaciatok": 0.2
+    }
+   ]
+  },
+  {
+   "id": "R03-S8-Z1",
+   "zaciatok": 55,
+   "koniec": 58,
+   "typ": "REMOTION",
+   "kamera": "K2",
+   "asset": "assets/pozadia/trezor.png",
+   "popis": "Rovnaký trezor ako na začiatku, slučka",
+   "objekty": [
+    {
+     "asset": "assets/objekty/kopka-penazi.png",
+     "x": 540,
+     "y": 1180,
+     "sirka": 220
+    }
+   ]
+  },
+  {
+   "id": "R03-S8-Z2",
+   "zaciatok": 58,
+   "koniec": 60,
+   "typ": "REMOTION",
+   "kamera": "K1",
+   "asset": "assets/pozadia/javisko-otvorene.png",
+   "popis": "Rozprávač ukazuje na diváka: koľko zostalo?",
+   "objekty": [
+    {
+     "asset": "assets/postavy/rozpravac-ukazuje.png",
+     "x": 540,
+     "y": 1200,
+     "sirka": 520
+    }
+   ],
+   "texty": [
+    {
+     "sablona": "nadpis",
+     "text": {
+      "sk": "Koľko jej zostalo?",
+      "en": "What's left?"
+     },
+     "zaciatok": 0.1
+    }
+   ]
+  }
+ ]
+}

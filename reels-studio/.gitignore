@@ -1,0 +1,3 @@
+# Veľké renderované videá sa necommitujú (posielajú sa priamo); covery a scény áno.
+videa/**/*.mp4
+!videa/_test/*.mp4
