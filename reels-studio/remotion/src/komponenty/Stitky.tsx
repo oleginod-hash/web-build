@@ -17,6 +17,10 @@ export const Podtitulok: React.FC<{ text: string }> = ({ text }) => (
         textAlign: "center",
         lineHeight: 1.15,
         textShadow: papier.tienTextu,
+        background: farby.bgDark,
+        borderRadius: 14,
+        padding: "8px 22px",
+        boxShadow: papier.tienVrstvy,
       }}
     >
       {rozdelTitulok(text).map((c, i) => (

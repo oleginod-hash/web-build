@@ -55,7 +55,7 @@ Text na tmavom pozadí je `bg-light`, na svetlom `ink`.
 | Pečiatka | Archivo Black | 46 px | stamp | pravý horný roh |
 | Zdroj | Archivo SemiBold (600) | 26 px | bg-light, 85 % krytie | spodný okraj nad bezpečnou zónou |
 | Séria | Archivo ExtraBold (800) | 32 px | accent-1 | horný okraj pod bezpečnou zónou |
-Podtitulky: 2–3 slová naraz, kľúčové slovo v accent-1, jemný tmavý tieň pre čitateľnosť na papieri.
+Podtitulky: 2–3 slová naraz, kľúčové slovo v accent-1, tmavý papierový podklad (bg-dark) pre čitateľnosť na svetlom pozadí; rovnaký podklad má štítok série.
 Text v obraze leží vždy na krémovom papierovom štítku (bg-light) s tieňom, nikdy priamo na obraze.
 
 ## 6. Kamera (pevný slovník – iné pohyby sa nepoužívajú)
