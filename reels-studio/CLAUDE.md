@@ -5,8 +5,8 @@ Vzorom kvality je Kurzgesagt, vizuál je však **vlastný** a je zamknutý v `st
 
 ## Zlaté pravidlo štýlu
 
-Štýl sa **nikdy nevymýšľa v prompte**. Existuje raz, v `styl/STYL.md`, v referenciách `styl/referencie/`
-a v šablónach Remotion. Každé video sa z nich iba skladá. Ak niečo v STYL.md chýba, agent sa opýta
+Štýl sa **nikdy nevymýšľa v prompte**. Existuje raz, v `styl/STYL.md` a v kóde Remotion
+(`remotion/src/styl.ts`, `znaky/`, `zaklad/`). Každé video sa z nich iba skladá. Ak niečo v STYL.md chýba, agent sa opýta
 používateľa. Nevymýšľa si. Štýl sa mení iba príkazom `/zmen-styl` na výslovnú žiadosť používateľa.
 
 ## Pipeline
@@ -22,10 +22,8 @@ používateľa. Nevymýšľa si. Štýl sa mení iba príkazom `/zmen-styl` na v
 
 - `prepisy/` – vstupné prepisy prednášok (needitovať)
 - `styl/STYL.md` – štýlová príručka (jediný zdroj pravdy o vizuáli)
-- `styl/referencie/` – referenčné obrázky štýlu (iba na porovnanie, nepoužívajú sa v reeloch)
-- `assets/zvuk/` – zvuky (napr. opona); grafika nie je v `assets/`, kreslí ju `remotion/src/kresba/`
 - `videa/<slug>/analyza.md` – zoznam reelov z jednej prednášky
-- `videa/<slug>/reel-NN/` – `scenar.md`, `zabery.md`, `kresby.md`, `scena.json`
+- `videa/<slug>/<id-videa>/` – `scenar.md` (myšlienka, príbeh, obraz po scénach), `text.json` (hlas SK/EN), `vo-sk.mp3`, `vo-en.mp3`
 - `plan/kalendar.md` – plán zverejňovania
 - `remotion/` – Remotion projekt so šablónami (vznikne cez `/zacni`)
 
@@ -47,12 +45,12 @@ používateľa. Nevymýšľa si. Štýl sa mení iba príkazom `/zmen-styl` na v
 
 ## Jazyky
 
-Hlavné jazyky: SK a EN. Animácia je pre všetky jazyky rovnaká, menia sa iba voiceover, podtitulky
+Hlavné jazyky: SK a EN. Obraz je pre všetky jazyky rovnaký (časovanie sa riadi vetami hlasu), menia sa voiceover, titulky
 a textové vrstvy. Text v obraze je preto vždy v samostatnej vrstve (Remotion props), nikdy nie je
-napálený v AI klipe.
+napálený do obrazu.
 
 ## Nástroje
 
-- **Kresby kódom** (`remotion/src/kresba/`) – všetka grafika: pozadia, ľudia, zvieratá, bohovia, predmety, mapy, grafy.
-- **Remotion** – celá animácia: pohyb kresieb, paralaxa, mapy, grafy, text, titulky, prechody.
+- **Znaky kódom** (`remotion/src/znaky/`) – všetka grafika: ľudia, zvieratá, bohovia, predmety, budovy, mapy.
+- **Remotion** – celá animácia; obraz každého videa je v `remotion/src/videa/<id-videa>/`.
 - **Voiceover** – podľa STYL.md (sekcia Zvuk).
