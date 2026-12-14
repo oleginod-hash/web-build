@@ -168,7 +168,7 @@ const Riziko: React.FC<ScenaProps> = ({ sc }) => {
   const pad = krach * (1 - naspat);
   const rad = presun(f, s(0.3), v(1), 0, 1);
   const kral = vstup(f, v(2) + s(0.2));
-  const kralOdchod = presun(f, v(2) + s(1.4), v(3) - s(0.2), 0, 1);
+  const kralOdchod = presun(f, v(3) - s(1), v(3) + s(0.2), 0, 1);
   const siet = presun(f, v(3), v(3) + s(1.2), 0, 1);
   const centralna = vstup(f, v(4) + s(0.3));
   const mierkaBanky = 1 - siet * 0.45;
@@ -274,7 +274,7 @@ const Otazka: React.FC<ScenaProps> = ({ sc }) => {
     <Ram trvanie={sc.trvanie}>
       {Array.from({ length: 10 }, (_, i) => {
         const t = ((f + i * (PERIODA / 10)) % PERIODA) / PERIODA;
-        const x = 160 + ((i * 53) % 260);
+        const x = 160 + ((i * 7) % 10) * 28;
         return <Papier key={i} x={x} y={320 + t * (ZEM - 320)} m={0.7 * a} kryty={false} opacity={1 - t * 0.6} />;
       })}
       <Clovek x={800} y={ZEM} m={1.1 * a} />
