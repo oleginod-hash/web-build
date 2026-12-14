@@ -1,3 +1,4 @@
-# Veľké renderované videá sa necommitujú (posielajú sa priamo); covery a scény áno.
+# Náhľady (nahlad-*.mp4, cca 5–10 MB) sa commitujú, aby sa dali otvoriť aj cez GitHub v mobile.
+# Iné renderované videá (finálne exporty) sa necommitujú.
 videa/**/*.mp4
-!videa/_test/*.mp4
+!videa/**/nahlad-*.mp4
