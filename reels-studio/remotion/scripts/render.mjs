@@ -1,64 +1,48 @@
 // Použitie (z priečinka remotion/):
-//   node scripts/render.mjs <scena.json> <sk|en> <výstup.mp4> [--animatik] [--cover=<cover.png>] [prepínače remotion]
-// Príklady:
-//   node scripts/render.mjs ../videa/_test/scena.json sk ../videa/_test/test-sk.mp4
-//   node scripts/render.mjs ../videa/x/reel-01/scena.json sk ../videa/x/reel-01/animatik-sk.mp4 --animatik
-// --animatik: chýbajúce assety nahradí kartou s popisom záberu a chýbajúci voiceover/zvuk vynechá.
-// Bez neho render skončí, ak niečo chýba. Cesty sú relatívne k aktuálnemu priečinku.
+//   node scripts/render.mjs <id-videa> <sk|en> <výstup.mp4> [--cover=<cover.png>] [prepínače remotion]
+// Príklad:
+//   node scripts/render.mjs peniaze-z-nicoho sk ../videa/secret-history-01/peniaze-z-nicoho/nahlad-sk.mp4 --cover=../videa/secret-history-01/peniaze-z-nicoho/cover-sk.png
+// Voiceover sa pridá, ak existuje videa/**/<id-videa>/vo-<jazyk>.mp3; inak sa renderuje bez zvuku s odhadnutým časovaním.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const remotionDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const studioDir = path.resolve(remotionDir, "..");
 const args = process.argv.slice(2);
-const animatik = args.includes("--animatik");
 const coverArg = args.find((a) => a.startsWith("--cover="))?.slice("--cover=".length);
-const [scenaArg, jazyk, vystupArg, ...dalsie] = args.filter((a) => a !== "--animatik" && !a.startsWith("--cover="));
+const [id, jazyk, vystupArg, ...dalsie] = args.filter((a) => !a.startsWith("--cover="));
 
-if (!scenaArg || !vystupArg || (jazyk !== "sk" && jazyk !== "en")) {
-  console.error("Použitie: node scripts/render.mjs <scena.json> <sk|en> <výstup.mp4> [--animatik] [--cover=<cover.png>] [prepínače remotion]");
+if (!id || !vystupArg || (jazyk !== "sk" && jazyk !== "en")) {
+  console.error("Použitie: node scripts/render.mjs <id-videa> <sk|en> <výstup.mp4> [--cover=<cover.png>] [prepínače remotion]");
   process.exit(2);
-}
-
-const scenaCesta = path.resolve(scenaArg);
-const vystup = path.resolve(vystupArg);
-let scena;
-try {
-  scena = JSON.parse(fs.readFileSync(scenaCesta, "utf8"));
-} catch (e) {
-  console.error(`Nedá sa načítať ${scenaCesta}: ${e.message}`);
-  process.exit(1);
 }
 
 const sync = spawnSync(process.execPath, [path.join(remotionDir, "scripts", "sync-public.mjs")], { stdio: "inherit" });
 if (sync.status !== 0) process.exit(sync.status ?? 1);
 
-// Súbory, ktoré render potrebuje (validáciu štruktúry robí šablóna).
-const potrebne = new Set();
-for (const z of scena.zabery ?? []) {
-  if (z.asset) potrebne.add(z.asset);
-  for (const v of z.vrstvy ?? []) potrebne.add(v.asset);
-  for (const o of z.objekty ?? []) potrebne.add(o.asset);
+const najdi = (dir) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const plna = path.join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name === id) return plna;
+      const v = najdi(plna);
+      if (v) return v;
+    }
+  }
+  return null;
+};
+const priecinok = najdi(path.join(studioDir, "videa"));
+if (!priecinok) {
+  console.error(`Priečinok videa/**/${id} neexistuje.`);
+  process.exit(1);
 }
-for (const p of scena.prechody ?? []) if (p.zvuk) potrebne.add(p.zvuk);
-if (scena.vo?.[jazyk]) potrebne.add(scena.vo[jazyk]);
-if (coverArg) for (const k of ["pozadie", "obraz"]) if (scena.cover?.[k]) potrebne.add(scena.cover[k]);
-// "kresba:<id>" nie je súbor, kreslí ju knižnica remotion/src/kresba.
-const chybajuce = [...potrebne].filter(
-  (p) => typeof p === "string" && !p.startsWith("kresba:") && !fs.existsSync(path.join(remotionDir, "public", p)),
-);
+const voSubor = path.join(priecinok, `vo-${jazyk}.mp3`);
+const vo = fs.existsSync(voSubor) ? path.relative(studioDir, voSubor).split(path.sep).join("/") : null;
+console.log(vo ? `voiceover: ${vo}` : `voiceover ${path.relative(studioDir, voSubor)} chýba – render bez zvuku, časovanie je odhad`);
 
-if (chybajuce.length > 0) {
-  console.error(`${animatik ? "Animatik – nahradené zástupnými kartami" : "Chýbajúce súbory"} (cesty v public/, zdroj je ../assets alebo ../videa):`);
-  for (const p of chybajuce) console.error(`  - ${p}`);
-  if (!animatik) process.exit(1);
-}
-
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "reel-"));
-const props = path.join(tmp, "props.json");
-fs.writeFileSync(props, JSON.stringify({ ...scena, jazyk, chybajuce: animatik ? chybajuce : [] }));
+const props = JSON.stringify({ jazyk, vo });
 const cli = path.join(remotionDir, "node_modules", "@remotion", "cli", "remotion-cli.js");
 const spusti = (prikaz, kompozicia, ciel) => {
   fs.mkdirSync(path.dirname(ciel), { recursive: true });
@@ -69,7 +53,6 @@ const spusti = (prikaz, kompozicia, ciel) => {
   return r.status ?? 1;
 };
 
-let status = spusti("render", "Reel", vystup);
-if (status === 0 && coverArg) status = spusti("still", "Cover", path.resolve(coverArg));
-fs.rmSync(tmp, { recursive: true, force: true });
+let status = spusti("render", id, path.resolve(vystupArg));
+if (status === 0 && coverArg) status = spusti("still", `${id}-cover`, path.resolve(coverArg));
 process.exit(status);

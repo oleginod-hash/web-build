@@ -1,22 +1,22 @@
 import React from "react";
 import { Composition, Still } from "remotion";
-import testovaciaScena from "../../videa/_test/scena.json";
-import { Cover } from "./Cover";
-import { Reel, vypocitajMetadata, type ReelProps } from "./Reel";
 import { format } from "./styl";
+import { Cover, PeniazeZNicoho, vypocitajMetadata, type VideoProps } from "./videa/peniaze-z-nicoho/Video";
+
+const predvolene: VideoProps = { jazyk: "sk", vo: null };
 
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition
-      id="Reel"
-      component={Reel}
+      id="peniaze-z-nicoho"
+      component={PeniazeZNicoho}
       width={format.sirka}
       height={format.vyska}
       fps={format.fps}
       durationInFrames={1}
-      defaultProps={testovaciaScena as ReelProps}
+      defaultProps={predvolene}
       calculateMetadata={vypocitajMetadata}
     />
-    <Still id="Cover" component={Cover} width={format.sirka} height={format.vyska} defaultProps={testovaciaScena as ReelProps} />
+    <Still id="peniaze-z-nicoho-cover" component={Cover} width={format.sirka} height={format.vyska} defaultProps={predvolene} />
   </>
 );

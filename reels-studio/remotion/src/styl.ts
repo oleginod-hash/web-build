@@ -1,10 +1,7 @@
 // Tokeny vizuálu. Jediné miesto, odkiaľ šablóny berú farby, písma, veľkosti a easing.
-// Zdroj pravdy je styl/STYL.md – ZAMKNUTÉ 13. 12. 2026 (smer C „Papierové divadlo moci“).
-// Zmena iba cez /zmen-styl.
+// Zdroj pravdy je styl/STYL.md – štýl „Znaky“ (14. 12. 2026).
 import { loadFont } from "@remotion/fonts";
 import { Easing, staticFile } from "remotion";
-
-export const STYL_STAV: "ZASTUPNE" | "ZAMKNUTE" = "ZAMKNUTE";
 
 // Písma sú v projekte (public/fonty, licencia OFL), render nepotrebuje internet.
 // Rozsahy znakov sú zo služby Google Fonts; latin-ext obsahuje slovenskú diakritiku.
@@ -23,8 +20,8 @@ for (const [rodina, subor, vaha] of [
   loadFont({ family: rodina, url: staticFile(`fonty/${subor}-latin.woff2`), weight: vaha, unicodeRange: LATIN });
   loadFont({ family: rodina, url: staticFile(`fonty/${subor}-latin-ext.woff2`), weight: vaha, unicodeRange: LATIN_EXT });
 }
-const archivo = { fontFamily: ARCHIVO };
-const archivoBlack = { fontFamily: ARCHIVO_BLACK };
+const ARCHIVO_RODINA = ARCHIVO;
+const ARCHIVO_BLACK_RODINA = ARCHIVO_BLACK;
 
 // STYL.md §2 – formát
 export const format = {
@@ -34,45 +31,37 @@ export const format = {
   bezpecnaZona: { hore: 150, dole: 170, bok: 60 },
 } as const;
 
-// STYL.md §3 – farby
+// STYL.md §3 – farby. Každá farba má význam a používa sa iba v ňom.
 export const farby = {
-  bgDark: "#2B2522",
-  bgLight: "#F2E8D5",
-  ink: "#1E1A17",
-  accent1: "#E3A72F",
-  accent2: "#7E9A7A",
-  stamp: "#B83A2E",
+  pozadie: "#ECE7DE", // jediné pozadie všetkých videí
+  ink: "#1F1F24", // ľudia, budovy, predmety, text
+  tlmena: "#BDB5A8", // vedľajšie veci, zem, neaktívne prvky
+  zlato: "#D39B1F", // skutočná hodnota: zlato, práca
+  slub: "#33698C", // sľub: papierové peniaze, úvery, zmluvy
+  riziko: "#C23B2A", // hrozba, strata, pečiatka TEÓRIA
 } as const;
 
 // STYL.md §5 – písmo
 export const pismo = {
-  titulok: { rodina: archivoBlack.fontFamily, velkost: 104, vaha: 400, farba: farby.ink },
-  textVObraze: { rodina: archivoBlack.fontFamily, velkost: 76, vaha: 400, farba: farby.ink },
-  podtitulky: { rodina: archivo.fontFamily, velkost: 64, vaha: 800, farba: farby.bgLight },
-  peciatka: { rodina: archivoBlack.fontFamily, velkost: 46, vaha: 400, farba: farby.stamp },
-  zdroj: { rodina: archivo.fontFamily, velkost: 26, vaha: 600, farba: farby.bgLight },
-  seria: { rodina: archivo.fontFamily, velkost: 32, vaha: 800, farba: farby.accent1 },
+  titulky: { rodina: ARCHIVO_RODINA, velkost: 58, vaha: 800, farba: farby.ink },
+  popisok: { rodina: ARCHIVO_BLACK_RODINA, velkost: 44, vaha: 400 },
+  cislo: { rodina: ARCHIVO_BLACK_RODINA, velkost: 150, vaha: 400 },
+  titul: { rodina: ARCHIVO_BLACK_RODINA, velkost: 120, vaha: 400, farba: farby.ink },
+  seria: { rodina: ARCHIVO_RODINA, velkost: 30, vaha: 800, farba: farby.ink },
+  zdroj: { rodina: ARCHIVO_RODINA, velkost: 24, vaha: 600, farba: farby.ink },
+  peciatka: { rodina: ARCHIVO_BLACK_RODINA, velkost: 42, vaha: 400, farba: farby.riziko },
 } as const;
 
-// STYL.md §4 – papier: tieň pod vrstvou (svetlo zhora) a štítok pod textom
-export const papier = {
-  tienVrstvy: "0 6px 10px rgba(0, 0, 0, 0.35)",
-  tienTextu: "0 3px 8px rgba(0, 0, 0, 0.55)",
-  stitok: { farba: farby.bgLight, polomer: 14, odsadenie: "18px 34px" },
+// STYL.md §4 – kompozícia: pevné riadky obrazu, rovnaké v každom zábere
+export const rozlozenie = {
+  zem: 1250, // čiara zeme; znaky na nej stoja
+  titulkyStred: 1480,
+  zdrojY: 1700,
 } as const;
 
-// STYL.md §7 – pohyb
+// STYL.md §6 – pohyb
 export const pohyb = {
   easing: Easing.bezier(0.45, 0, 0.55, 1),
-  spring: { damping: 12, stiffness: 160, mass: 0.6, overshootClamping: false },
-  nabehTextu: 6, // snímky
-  opona: { zatiahni: 0.4, drz: 0.2, odhrn: 0.4 }, // sekundy, spolu 1 s
-} as const;
-
-// STYL.md §6 – parametre kamery K1–K6
-export const kamera = {
-  k2: { od: 1.0, do: 1.1 },
-  k3: { posunPx: [30, 80, 160] as const, presah: 1.2 }, // posun zadnej/strednej/prednej vrstvy
-  k4: { mierka: 1.25, posunPodielVysky: 0.1 },
-  k6: { od: 1.25, do: 1.0 },
+  spring: { damping: 14, stiffness: 170, mass: 0.6 },
+  prechod: 10, // snímky: odchod a príchod znakov medzi scénami
 } as const;

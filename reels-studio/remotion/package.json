@@ -27,7 +27,7 @@
     "sync": "node scripts/sync-public.mjs",
     "dev": "node scripts/sync-public.mjs && remotion studio",
     "render": "node scripts/render.mjs",
-    "test": "node --experimental-strip-types --no-warnings scripts/test-logika.ts",
+    "test": "node --experimental-strip-types --no-warnings scripts/test-casovanie.ts",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
